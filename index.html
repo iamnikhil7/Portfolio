@@ -1,2241 +1,346 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <title>Nikhil Khanal Portfolio</title>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-    
-    <link href="https://fonts.googleapis.com/css?family=Poppins:100,200,300,400,500,600,700,800,900" rel="stylesheet">
-
-    <link rel="stylesheet" href="css/open-iconic-bootstrap.min.css">
-    <link rel="stylesheet" href="css/animate.css">
-    
-    <link rel="stylesheet" href="css/owl.carousel.min.css">
-    <link rel="stylesheet" href="css/owl.theme.default.min.css">
-    <link rel="stylesheet" href="css/magnific-popup.css">
-
-    <link rel="stylesheet" href="css/aos.css">
-
-    <link rel="stylesheet" href="css/ionicons.min.css">
-    
-    <link rel="stylesheet" href="css/flaticon.css">
-    <link rel="stylesheet" href="css/icomoon.css">
-    <link rel="stylesheet" href="css/style.css">
-
-
-
-<style>
-
-/* ============================================================
-   GLOBAL / DESIGN TOKENS
-   ============================================================ */
-
-:root {
-  --accent: #ffbd39;
-  --accent-soft: #ffda85;
-  --accent-ink: rgba(255, 189, 57, 0.15);
-  --ink-0: #ffffff;
-  --ink-1: rgba(255, 255, 255, 0.88);
-  --ink-2: rgba(255, 255, 255, 0.62);
-  --ink-3: rgba(255, 255, 255, 0.38);
-  --surface-0: #0b0d10;
-  --surface-1: rgba(255, 255, 255, 0.04);
-  --surface-2: rgba(255, 255, 255, 0.07);
-  --line: rgba(255, 255, 255, 0.08);
-  --line-strong: rgba(255, 255, 255, 0.14);
-  --radius-sm: 8px;
-  --radius-md: 14px;
-  --radius-lg: 20px;
-  --shadow-sm: 0 4px 14px rgba(0,0,0,0.25);
-  --shadow-md: 0 14px 34px rgba(0,0,0,0.35);
-  --shadow-lg: 0 24px 60px rgba(0,0,0,0.45);
-  --ease: cubic-bezier(0.25, 0.46, 0.45, 0.94);
-}
-
-html { scroll-behavior: smooth; }
-
-body {
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  text-rendering: optimizeLegibility;
-  font-feature-settings: "kern" 1, "liga" 1;
-}
-
-::selection {
-  background: rgba(255, 189, 57, 0.35);
-  color: #fff;
-}
-
-::-webkit-scrollbar { width: 10px; height: 10px; }
-::-webkit-scrollbar-track { background: #0b0d10; }
-::-webkit-scrollbar-thumb {
-  background: linear-gradient(180deg, rgba(255,189,57,0.35), rgba(255,189,57,0.12));
-  border-radius: 10px;
-  border: 2px solid #0b0d10;
-}
-::-webkit-scrollbar-thumb:hover { background: var(--accent); }
-
-/* ============================================================
-   NAVBAR — refined glass
-   ============================================================ */
-
-.ftco_navbar {
-  transition: background 0.35s var(--ease), padding 0.35s var(--ease),
-              box-shadow 0.35s var(--ease), border-color 0.35s var(--ease);
-}
-
-.ftco_navbar.scrolled.awake {
-  background: rgba(11, 13, 16, 0.78) !important;
-  backdrop-filter: saturate(160%) blur(14px);
-  -webkit-backdrop-filter: saturate(160%) blur(14px);
-  border-bottom: 1px solid var(--line);
-  box-shadow: 0 4px 24px rgba(0,0,0,0.35);
-}
-
-.navbar-nav > .nav-item > .nav-link {
-  position: relative;
-  transition: color 0.3s ease, transform 0.3s ease;
-}
-
-.navbar-nav > .nav-item > .nav-link::after {
-  content: '';
-  position: absolute;
-  left: 50%;
-  bottom: 8px;
-  width: 0;
-  height: 2px;
-  background: var(--accent);
-  border-radius: 2px;
-  transition: width 0.35s var(--ease), left 0.35s var(--ease);
-}
-
-.navbar-nav > .nav-item > .nav-link:hover::after,
-.navbar-nav > .nav-item.active > .nav-link::after {
-  width: 22px;
-  left: calc(50% - 11px);
-}
-
-.navbar-nav > .nav-item > .nav-link:hover {
-  transform: translateY(-1px);
-}
-
-.navbar-brand {
-  font-weight: 700;
-  letter-spacing: 1.2px;
-  transition: color 0.3s ease, letter-spacing 0.3s ease !important;
-}
-
-.navbar-brand:hover { letter-spacing: 1.6px; }
-
-/* ============================================================
-   HERO
-   ============================================================ */
-
-.hero { position: relative; }
-
-.hero .slider-item::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background:
-    radial-gradient(1200px 500px at 10% 20%, rgba(255,189,57,0.08), transparent 60%),
-    radial-gradient(800px 400px at 90% 80%, rgba(0,180,255,0.05), transparent 60%);
-  pointer-events: none;
-  z-index: 1;
-}
-
-.hero .slider-text { position: relative; z-index: 2; }
-
-.hero .subheading {
-  letter-spacing: 5px;
-  text-transform: uppercase;
-  font-size: 12px;
-  color: var(--accent);
-  opacity: 0.95;
-}
-
-.hero h1 {
-  line-height: 1.05;
-  font-size: clamp(2.4rem, 5.2vw, 4.4rem);
-  font-weight: 800;
-  letter-spacing: -0.5px;
-  margin-bottom: 1rem;
-}
-
-.hero h1 span {
-  background: linear-gradient(90deg, #ffda85 0%, #ffbd39 50%, #ffda85 100%);
-  background-size: 200% auto;
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-  animation: sheen 6s linear infinite;
-}
-
-@keyframes sheen {
-  0% { background-position: 0% 50%; }
-  100% { background-position: 200% 50%; }
-}
-
-.hero h2 {
-  opacity: 0.8;
-  font-weight: 300;
-  letter-spacing: 0.5px;
-}
-
-/* Typing animation — cursor only; text controlled by JS */
-#typing-animation {
-  display: inline-block;
-  font-size: 30px;
-  font-weight: 700;
-  color: var(--ink-0);
-  white-space: nowrap;
-  border-right: 3px solid var(--accent);
-  padding-right: 6px;
-  animation: blink-cursor 0.8s step-end infinite;
-  min-height: 1.2em;
-}
-
-@keyframes blink-cursor {
-  from, to { border-color: transparent; }
-  50%      { border-color: var(--accent); }
-}
-
-.hero .btn-white {
-  border-width: 2px;
-  letter-spacing: 2px;
-  text-transform: uppercase;
-  font-size: 13px;
-  font-weight: 600;
-}
-
-/* ============================================================
-   SECTION HEADINGS
-   ============================================================ */
-
-.heading-section h1.big,
-.heading-section h1.big-2 {
-  letter-spacing: 2px;
-}
-
-.heading-section h2 {
-  position: relative;
-  font-weight: 700;
-  letter-spacing: 0.5px;
-}
-
-.heading-section h2::after {
-  content: '';
-  display: block;
-  width: 56px;
-  height: 3px;
-  background: linear-gradient(90deg, var(--accent), transparent);
-  margin-top: 14px;
-  border-radius: 2px;
-}
-
-.heading-section.text-center h2::after {
-  margin-left: auto;
-  margin-right: auto;
-  background: linear-gradient(90deg, transparent, var(--accent), transparent);
-  width: 84px;
-}
-
-.big-4 {
-  font-weight: 700;
-  letter-spacing: 1.2px;
-  text-transform: uppercase;
-  font-size: 1.1rem;
-  color: var(--ink-0);
-  margin-bottom: 0;
-}
-
-.underline {
-  width: 64px;
-  height: 3px;
-  background: linear-gradient(90deg, var(--accent), transparent);
-  border-radius: 2px;
-  margin-top: 10px;
-}
-
-/* ============================================================
-   ABOUT SECTION
-   ============================================================ */
-
-.about-mf .box-shadow-full { padding: 4rem 0; }
-.about-mf .about-img { margin-bottom: 2rem; }
-.about-mf .about-img img { margin-left: 10px; }
-
-.about-img img {
-  transition: transform 0.5s var(--ease), box-shadow 0.5s var(--ease);
-}
-
-.about-img img:hover {
-  transform: scale(1.03);
-  box-shadow: var(--shadow-md);
-}
-
-ul.about-info li {
-  padding: 10px 0;
-  border-bottom: 1px solid var(--line);
-  transition: padding-left 0.3s var(--ease), background 0.3s var(--ease);
-}
-
-ul.about-info li:hover {
-  padding-left: 10px;
-  background: var(--surface-1);
-  border-radius: 6px;
-}
-
-ul.about-info li span:first-child {
-  font-weight: 600;
-  color: var(--accent);
-  letter-spacing: 0.4px;
-}
-
-/* ============================================================
-   SKILL BARS
-   ============================================================ */
-
-.skill-mf { margin-top: 1.2rem; }
-
-.skill-mf span {
-  font-size: 13px;
-  letter-spacing: 0.3px;
-  color: var(--ink-1);
-}
-
-.skill-mf .pull-right { color: var(--accent); font-weight: 600; }
-
-.skill-mf .progress {
-  margin: .5rem 0 1.2rem 0;
-  border-radius: 20px;
-  height: .55rem;
-  background: rgba(255, 255, 255, 0.06);
-  overflow: hidden;
-  box-shadow: inset 0 1px 2px rgba(0,0,0,0.4);
-}
-
-.skill-mf .progress .progress-bar {
-  height: .55rem;
-  background: linear-gradient(90deg, var(--accent) 0%, var(--accent-soft) 50%, var(--accent) 100%);
-  background-size: 200% 100%;
-  animation: shimmer-bar 3s linear infinite;
-  border-radius: 20px;
-  box-shadow: 0 0 14px rgba(255, 189, 57, 0.35);
-  transition: width 1.2s var(--ease);
-}
-
-@keyframes shimmer-bar {
-  0%   { background-position: -200% 0; }
-  100% { background-position:  200% 0; }
-}
-
-/* Counter wrap within About */
-.ftco-about .counter-wrap {
-  padding: 22px 26px;
-  background: var(--surface-1);
-  border-radius: var(--radius-md);
-  border: 1px solid var(--line);
-  backdrop-filter: blur(6px);
-}
-
-/* ============================================================
-   RESUME / EXPERIENCE CARDS
-   ============================================================ */
-
-.resume-wrap {
-  position: relative;
-  padding: 1.75rem 1.75rem 1.75rem 1.75rem;
-  background: var(--surface-1);
-  border: 1px solid var(--line);
-  border-left: 3px solid transparent;
-  border-radius: var(--radius-md);
-  transition: transform 0.4s var(--ease),
-              box-shadow 0.4s var(--ease),
-              border-color 0.4s var(--ease),
-              background 0.4s var(--ease);
-  overflow: hidden;
-}
-
-.resume-wrap::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(420px 180px at 0% 0%, rgba(255,189,57,0.08), transparent 60%);
-  opacity: 0;
-  transition: opacity 0.4s var(--ease);
-  pointer-events: none;
-}
-
-.resume-wrap:hover {
-  transform: translateY(-5px);
-  box-shadow: var(--shadow-md);
-  border-left-color: var(--accent);
-  background: var(--surface-2);
-}
-
-.resume-wrap:hover::before { opacity: 1; }
-
-.resume-wrap .date {
-  display: inline-block;
-  padding: 4px 12px;
-  border-radius: 999px;
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 1px;
-  text-transform: uppercase;
-  background: rgba(255, 189, 57, 0.12);
-  color: var(--accent);
-  border: 1px solid rgba(255, 189, 57, 0.22);
-  transition: transform 0.3s var(--ease), background 0.3s var(--ease);
-}
-
-.resume-wrap:hover .date {
-  transform: translateY(-1px);
-  background: rgba(255, 189, 57, 0.18);
-}
-
-.resume-wrap h2 {
-  font-size: 1.25rem;
-  font-weight: 600;
-  margin-top: 0.9rem;
-  color: var(--ink-0);
-  letter-spacing: 0.2px;
-}
-
-.resume-wrap .position {
-  display: inline-block;
-  font-size: 0.86rem;
-  color: var(--ink-2);
-  margin-top: 2px;
-  letter-spacing: 0.3px;
-}
-
-.resume-wrap p { color: var(--ink-1); line-height: 1.7; }
-
-.resume-wrap ul {
-  padding-left: 1.1rem;
-  margin-top: 0.5rem;
-}
-
-.resume-wrap ul li {
-  position: relative;
-  list-style: none;
-  padding-left: 1.2rem;
-  margin-bottom: 0.45rem;
-  color: var(--ink-2);
-  line-height: 1.65;
-  font-size: 0.92rem;
-}
-
-.resume-wrap ul li::before {
-  content: '';
-  position: absolute;
-  left: 0;
-  top: 0.65em;
-  width: 8px;
-  height: 2px;
-  background: var(--accent);
-  border-radius: 2px;
-}
-
-.resume-wrap + .resume-wrap,
-.col-md-6 > .resume-wrap { margin-bottom: 1.5rem; }
-
-.col-md-6 .resume-wrap { height: calc(100% - 1.5rem); }
-
-/* ============================================================
-   PROJECT CARDS
-   ============================================================ */
-
-.blog-entry {
-  background: var(--surface-1);
-  border-radius: var(--radius-md);
-  overflow: hidden;
-  border: 1px solid var(--line);
-  padding-bottom: 22px;
-  transition: transform 0.45s var(--ease),
-              box-shadow 0.45s var(--ease),
-              border-color 0.45s var(--ease),
-              background 0.45s var(--ease);
-  width: 100%;
-  display: flex;
-  flex-direction: column;
-}
-
-.blog-entry:hover {
-  transform: translateY(-10px);
-  box-shadow: var(--shadow-lg), 0 0 40px rgba(255, 189, 57, 0.10);
-  border-color: rgba(255, 189, 57, 0.28);
-  background: var(--surface-2);
-}
-
-.blog-entry .block-20 {
-  position: relative;
-  border-radius: var(--radius-md) var(--radius-md) 0 0;
-  overflow: hidden;
-  transition: transform 0.7s var(--ease);
-}
-
-.blog-entry .block-20::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(180deg, transparent 55%, rgba(0,0,0,0.55) 100%);
-  pointer-events: none;
-  transition: opacity 0.4s var(--ease);
-  opacity: 0.7;
-}
-
-.blog-entry:hover .block-20::after { opacity: 0.35; }
-
-.blog-entry .text {
-  padding: 20px 22px 0;
-  flex: 1;
-}
-
-.blog-entry .heading {
-  font-size: 1.05rem;
-  font-weight: 600;
-  line-height: 1.4;
-  margin-bottom: 0.6rem;
-}
-
-.blog-entry .heading a {
-  color: var(--ink-0);
-  transition: color 0.3s ease;
-}
-
-.blog-entry:hover .heading a { color: var(--accent); }
-
-.blog-entry p {
-  color: var(--ink-2);
-  font-size: 0.92rem;
-  line-height: 1.65;
-}
-
-.zoom-effect {
-  overflow: hidden;
-  transition: transform 0.7s var(--ease);
-}
-
-.blog-entry:hover .zoom-effect { transform: scale(1.07); }
-
-/* ============================================================
-   COUNTERS
-   ============================================================ */
-
-.ftco-counter .block-18 {
-  padding: 22px;
-  background: var(--surface-1);
-  border: 1px solid var(--line);
-  border-radius: var(--radius-md);
-  transition: transform 0.35s var(--ease), box-shadow 0.35s var(--ease), border-color 0.35s var(--ease);
-  text-align: center;
-}
-
-.ftco-counter .block-18:hover {
-  transform: translateY(-5px);
-  box-shadow: var(--shadow-md);
-  border-color: rgba(255, 189, 57, 0.22);
-}
-
-.ftco-counter .text strong.number {
-  display: inline-block;
-  background: linear-gradient(90deg, var(--accent) 0%, var(--accent-soft) 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-  transition: transform 0.35s var(--ease);
-}
-
-.ftco-counter .block-18:hover .text strong.number { transform: scale(1.08); }
-
-.ftco-counter .text span {
-  color: var(--ink-2);
-  letter-spacing: 1px;
-  text-transform: uppercase;
-  font-size: 12px;
-}
-
-/* ============================================================
-   CONTACT CARDS
-   ============================================================ */
-
-.contact-section .box {
-  background: var(--surface-1);
-  border-radius: var(--radius-md);
-  border: 1px solid var(--line);
-  transition: transform 0.4s var(--ease),
-              box-shadow 0.4s var(--ease),
-              background 0.4s var(--ease),
-              border-color 0.4s var(--ease);
-}
-
-.contact-section .box:hover {
-  transform: translateY(-8px);
-  background: var(--surface-2);
-  border-color: rgba(255, 189, 57, 0.30);
-  box-shadow: var(--shadow-md), 0 0 22px rgba(255, 189, 57, 0.08);
-}
-
-.contact-section .box .icon {
-  width: 64px;
-  height: 64px;
-  margin: 0 auto 18px;
-  border-radius: 50%;
-  background: rgba(255, 189, 57, 0.10);
-  border: 1px solid rgba(255, 189, 57, 0.25);
-  transition: transform 0.4s var(--ease), background 0.4s var(--ease);
-}
-
-.contact-section .box .icon span {
-  font-size: 24px;
-  color: var(--accent);
-}
-
-.contact-section .box:hover .icon {
-  transform: scale(1.08) rotate(-4deg);
-  background: rgba(255, 189, 57, 0.18);
-}
-
-.contact-section .box h3 {
-  font-size: 1rem;
-  font-weight: 600;
-  letter-spacing: 0.4px;
-  color: var(--ink-0);
-}
-
-.contact-section .box p,
-.contact-section .box a {
-  color: var(--ink-2);
-  transition: color 0.3s ease;
-}
-
-.contact-section .box p {
-  margin-bottom: 0;
-  line-height: 1.55;
-}
-
-.contact-section .box .email-line {
-  overflow: visible;
-  margin-left: -0.75rem;
-  margin-right: -0.75rem;
-}
-
-.contact-section .box .email-line a {
-  display: block;
-  max-width: 100%;
-  font-size: clamp(0.68rem, 0.95vw, 0.82rem);
-  letter-spacing: -0.2px;
-  white-space: nowrap;
-  overflow: visible;
-  vertical-align: bottom;
-}
-
-.contact-section .box a:hover { color: var(--accent); }
-
-/* ============================================================
-   BUTTONS
-   ============================================================ */
-
-.btn {
-  position: relative;
-  overflow: hidden;
-  font-weight: 600 !important;
-  letter-spacing: 1.5px;
-  transition: transform 0.35s var(--ease),
-              box-shadow 0.35s var(--ease),
-              background 0.35s var(--ease),
-              color 0.35s var(--ease),
-              border-color 0.35s var(--ease) !important;
-}
-
-.btn::before {
-  content: '';
-  position: absolute;
-  top: 0; left: -120%;
-  width: 100%; height: 100%;
-  background: linear-gradient(120deg, transparent, rgba(255,255,255,0.18), transparent);
-  transition: left 0.6s var(--ease);
-}
-
-.btn:hover::before { left: 120%; }
-
-.btn:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 10px 30px rgba(255, 189, 57, 0.25) !important;
-}
-
-.btn:active { transform: translateY(0); }
-
-.btn-primary.py-4.px-5 {
-  font-size: 13px;
-  letter-spacing: 3px;
-  text-transform: uppercase;
-}
-
-/* ============================================================
-   SOCIAL LINKS
-   ============================================================ */
-
-.ftco-footer-social li a {
-  border: 1px solid var(--line-strong);
-  transition: all 0.35s var(--ease) !important;
-}
-
-.ftco-footer-social li a:hover {
-  background: rgba(255, 189, 57, 0.22) !important;
-  border-color: rgba(255, 189, 57, 0.45);
-  transform: translateY(-4px) scale(1.08);
-  box-shadow: 0 10px 24px rgba(255, 189, 57, 0.18);
-  color: var(--accent) !important;
-}
-
-.ftco-footer-social li.normal-txt {
-  color: var(--ink-2);
-  letter-spacing: 1px;
-  text-transform: uppercase;
-  font-size: 12px;
-  margin-right: 14px;
-}
-
-/* ============================================================
-   HIREME / GITHUB CTA
-   ============================================================ */
-
-.ftco-hireme {
-  position: relative;
-  overflow: hidden;
-}
-
-.ftco-hireme::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background:
-    linear-gradient(135deg, rgba(0,0,0,0.75) 0%, rgba(0,0,0,0.55) 100%),
-    radial-gradient(600px 240px at 50% 50%, rgba(255,189,57,0.18), transparent 70%);
-  z-index: 0;
-}
-
-.ftco-hireme .row { position: relative; z-index: 1; }
-
-.ftco-hireme h2 {
-  font-weight: 700;
-  letter-spacing: 0.5px;
-}
-
-.ftco-hireme h2 span {
-  background: linear-gradient(90deg, var(--accent), var(--accent-soft));
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-
-.ftco-hireme h4 {
-  font-weight: 300;
-  opacity: 0.88;
-  line-height: 1.6;
-  max-width: 640px;
-  margin: 0 auto;
-}
-
-/* ============================================================
-   FOOTER
-   ============================================================ */
-
-.ftco-footer {
-  padding: 1.5rem 0;
-  border-top: 1px solid var(--line);
-  background: #0a0c0f;
-}
-
-.ftco-footer::after {
-  content: '\00a9 2025 Nikhil Khanal  \2014  Crafted with care.';
-  display: block;
-  text-align: center;
-  color: var(--ink-3);
-  font-size: 13px;
-  letter-spacing: 0.6px;
-}
-
-/* ============================================================
-   SCROLL-TO-TOP BUTTON
-   ============================================================ */
-
-#back-to-top {
-  position: fixed;
-  right: 22px;
-  bottom: 22px;
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
-  background: rgba(255, 189, 57, 0.15);
-  border: 1px solid rgba(255, 189, 57, 0.35);
-  color: var(--accent);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  opacity: 0;
-  transform: translateY(10px);
-  transition: opacity 0.3s var(--ease), transform 0.3s var(--ease), background 0.3s var(--ease);
-  z-index: 999;
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-}
-
-#back-to-top.visible {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-#back-to-top:hover {
-  background: rgba(255, 189, 57, 0.28);
-  box-shadow: 0 10px 24px rgba(255, 189, 57, 0.25);
-  transform: translateY(-3px);
-}
-
-#back-to-top svg {
-  width: 16px;
-  height: 16px;
-  stroke: currentColor;
-  stroke-width: 2.5;
-  fill: none;
-}
-
-/* ============================================================
-   RESPONSIVE REFINEMENTS
-   ============================================================ */
-
-@media (max-width: 992px) {
-  .resume-wrap { padding: 1.4rem; }
-}
-
-@media (max-width: 768px) {
-  .blog-entry:hover { transform: translateY(-5px); }
-  .resume-wrap:hover { transform: translateY(-3px); }
-  .contact-section .box:hover { transform: translateY(-4px); }
-  #typing-animation { font-size: 24px; }
-  .hero .subheading { letter-spacing: 3px; }
-  #back-to-top { right: 14px; bottom: 14px; width: 40px; height: 40px; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-  }
-}
-
-/* ============================================================
-   AMBIENT BACKGROUND FX
-   ============================================================ */
-
-.ambient-fx {
-  position: fixed;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
-  overflow: hidden;
-}
-
-.ambient-fx .orb {
-  position: absolute;
-  border-radius: 50%;
-  filter: blur(80px);
-  opacity: 0.55;
-  mix-blend-mode: screen;
-  will-change: transform;
-}
-
-.ambient-fx .orb--1 {
-  width: 520px; height: 520px;
-  background: radial-gradient(circle at 30% 30%, #ffbd39, transparent 65%);
-  top: -140px; left: -120px;
-  animation: orb-drift-a 22s ease-in-out infinite alternate;
-}
-.ambient-fx .orb--2 {
-  width: 460px; height: 460px;
-  background: radial-gradient(circle at 50% 50%, #00b4ff, transparent 65%);
-  top: 35%; right: -120px;
-  opacity: 0.35;
-  animation: orb-drift-b 28s ease-in-out infinite alternate;
-}
-.ambient-fx .orb--3 {
-  width: 560px; height: 560px;
-  background: radial-gradient(circle at 50% 50%, #ff4d88, transparent 60%);
-  bottom: -180px; left: 35%;
-  opacity: 0.28;
-  animation: orb-drift-c 32s ease-in-out infinite alternate;
-}
-
-@keyframes orb-drift-a {
-  0%   { transform: translate(0,0) scale(1); }
-  100% { transform: translate(80px, 60px) scale(1.15); }
-}
-@keyframes orb-drift-b {
-  0%   { transform: translate(0,0) scale(1); }
-  100% { transform: translate(-70px, -50px) scale(1.1); }
-}
-@keyframes orb-drift-c {
-  0%   { transform: translate(0,0) scale(1); }
-  100% { transform: translate(-60px, -80px) scale(1.2); }
-}
-
-.ambient-fx .grid {
-  position: absolute;
-  inset: 0;
-  background-image:
-    linear-gradient(to right, rgba(255,255,255,0.035) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255,255,255,0.035) 1px, transparent 1px);
-  background-size: 56px 56px;
-  mask-image: radial-gradient(ellipse at center, #000 30%, transparent 80%);
-  -webkit-mask-image: radial-gradient(ellipse at center, #000 30%, transparent 80%);
-  opacity: 0.7;
-}
-
-.ambient-fx .noise {
-  position: absolute;
-  inset: -50%;
-  opacity: 0.04;
-  background-image:
-    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.9 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
-  animation: noise-shift 1.2s steps(2) infinite;
-  pointer-events: none;
-}
-
-@keyframes noise-shift {
-  0%   { transform: translate(0,0); }
-  50%  { transform: translate(-4%, 2%); }
-  100% { transform: translate(3%, -3%); }
-}
-
-/* Lift all key content above ambient fx */
-#ftco-navbar,
-section,
-footer,
-#back-to-top,
-.social-rail,
-.cursor-glow {
-  position: relative;
-  z-index: 2;
-}
-
-#ftco-navbar { z-index: 10; }
-
-/* ============================================================
-   CURSOR GLOW FOLLOWER
-   ============================================================ */
-
-.cursor-glow {
-  position: fixed;
-  top: 0; left: 0;
-  width: 340px; height: 340px;
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(255,189,57,0.16), transparent 60%);
-  pointer-events: none;
-  transform: translate(-50%, -50%);
-  opacity: 0;
-  transition: opacity 0.35s ease;
-  z-index: 1;
-  mix-blend-mode: screen;
-}
-
-.cursor-glow.active { opacity: 1; }
-
-@media (hover: none), (max-width: 768px) {
-  .cursor-glow { display: none; }
-}
-
-/* ============================================================
-   VERTICAL SOCIAL RAIL
-   ============================================================ */
-
-.social-rail {
-  position: fixed;
-  left: 20px;
-  bottom: 40px;
-  z-index: 20;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 16px;
-}
-
-.social-rail::after {
-  content: '';
-  display: block;
-  width: 1px;
-  height: 90px;
-  background: linear-gradient(180deg, rgba(255,255,255,0.35), transparent);
-  animation: rail-pulse 2.4s ease-in-out infinite;
-}
-
-@keyframes rail-pulse {
-  0%, 100% { opacity: 0.8; transform: scaleY(1); }
-  50%      { opacity: 0.35; transform: scaleY(0.7); }
-}
-
-.social-rail a {
-  width: 36px;
-  height: 36px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: var(--ink-2);
-  border: 1px solid rgba(255,255,255,0.10);
-  border-radius: 50%;
-  transition: color 0.3s var(--ease),
-              border-color 0.3s var(--ease),
-              transform 0.3s var(--ease),
-              background 0.3s var(--ease);
-  backdrop-filter: blur(6px);
-  -webkit-backdrop-filter: blur(6px);
-  background: rgba(255,255,255,0.02);
-}
-
-.social-rail a svg { width: 15px; height: 15px; fill: currentColor; }
-
-.social-rail a:hover {
-  color: var(--accent);
-  border-color: rgba(255,189,57,0.45);
-  background: rgba(255,189,57,0.12);
-  transform: translateY(-3px) scale(1.06);
-  box-shadow: 0 8px 20px rgba(255,189,57,0.15);
-}
-
-@media (max-width: 992px) { .social-rail { display: none; } }
-
-/* ============================================================
-   HERO — Motion & Decoration
-   ============================================================ */
-
-.hero { overflow: hidden; }
-
-/* Profile ring glow — animated concentric rings behind the portrait */
-.hero .one-third {
-  position: relative;
-}
-
-.hero .one-third::before,
-.hero .one-third::after {
-  content: '';
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  border-radius: 50%;
-  transform: translate(-50%, -50%);
-  pointer-events: none;
-}
-
-.hero .one-third::before {
-  width: 70%;
-  padding-bottom: 70%;
-  height: 0;
-  max-width: 520px;
-  max-height: 520px;
-  border: 1px dashed rgba(255,189,57,0.25);
-  animation: ring-rotate 42s linear infinite;
-  z-index: 0;
-}
-
-.hero .one-third::after {
-  width: 55%;
-  padding-bottom: 55%;
-  height: 0;
-  max-width: 420px;
-  max-height: 420px;
-  box-shadow:
-    0 0 0 1px rgba(255,189,57,0.16),
-    0 0 80px 10px rgba(255,189,57,0.12) inset,
-    0 0 120px 30px rgba(255,189,57,0.08);
-  animation: ring-pulse 5s ease-in-out infinite;
-  z-index: 0;
-}
-
-@keyframes ring-rotate {
-  from { transform: translate(-50%, -50%) rotate(0deg); }
-  to   { transform: translate(-50%, -50%) rotate(360deg); }
-}
-
-@keyframes ring-pulse {
-  0%, 100% { opacity: 0.7; transform: translate(-50%, -50%) scale(1); }
-  50%      { opacity: 1;   transform: translate(-50%, -50%) scale(1.04); }
-}
-
-/* Floating accent dots */
-.hero-accents {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  z-index: 1;
-}
-.hero-accents .dot {
-  position: absolute;
-  width: 6px; height: 6px;
-  border-radius: 50%;
-  background: var(--accent);
-  opacity: 0.55;
-  box-shadow: 0 0 18px var(--accent);
-  animation: float-dot 7s ease-in-out infinite;
-}
-.hero-accents .dot--a { top: 18%; left: 8%;  animation-delay: 0s;   }
-.hero-accents .dot--b { top: 70%; left: 14%; animation-delay: 1.2s; background: #00b4ff; box-shadow: 0 0 18px #00b4ff; }
-.hero-accents .dot--c { top: 28%; left: 46%; animation-delay: 2.4s; }
-.hero-accents .dot--d { top: 78%; left: 52%; animation-delay: 3.1s; background: #ff4d88; box-shadow: 0 0 18px #ff4d88; }
-.hero-accents .dot--e { top: 10%; left: 72%; animation-delay: 4.2s; }
-
-@keyframes float-dot {
-  0%, 100% { transform: translate(0,0); opacity: 0.4; }
-  50%      { transform: translate(10px, -16px); opacity: 0.9; }
-}
-
-/* Corner decoration lines */
-.hero-corner {
-  position: absolute;
-  width: 42px;
-  height: 42px;
-  border-color: rgba(255,189,57,0.35);
-  pointer-events: none;
-  z-index: 1;
-  opacity: 0;
-  animation: corner-in 1s 0.5s ease forwards;
-}
-.hero-corner--tl { top: 30px;    left: 30px;    border-top: 1px solid;    border-left: 1px solid; }
-.hero-corner--tr { top: 30px;    right: 30px;   border-top: 1px solid;    border-right: 1px solid; }
-.hero-corner--bl { bottom: 30px; left: 30px;    border-bottom: 1px solid; border-left: 1px solid; }
-.hero-corner--br { bottom: 30px; right: 30px;   border-bottom: 1px solid; border-right: 1px solid; }
-
-@keyframes corner-in {
-  from { opacity: 0; transform: scale(0.6); }
-  to   { opacity: 1; transform: scale(1); }
-}
-
-/* Scroll indicator */
-.scroll-indicator {
-  position: absolute;
-  bottom: 26px;
-  left: 50%;
-  transform: translateX(-50%);
-  color: var(--ink-2);
-  letter-spacing: 4px;
-  text-transform: uppercase;
-  font-size: 10px;
-  z-index: 3;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 8px;
-  pointer-events: none;
-  opacity: 0.8;
-}
-
-.scroll-indicator .mouse {
-  width: 22px;
-  height: 36px;
-  border: 1.5px solid rgba(255,255,255,0.35);
-  border-radius: 14px;
-  display: flex;
-  justify-content: center;
-  padding-top: 6px;
-}
-
-.scroll-indicator .mouse::before {
-  content: '';
-  width: 2px;
-  height: 6px;
-  background: var(--accent);
-  border-radius: 2px;
-  animation: mouse-dot 1.8s ease-in-out infinite;
-}
-
-@keyframes mouse-dot {
-  0%   { transform: translateY(0); opacity: 1; }
-  70%  { transform: translateY(10px); opacity: 0; }
-  100% { transform: translateY(0); opacity: 0; }
-}
-
-/* ============================================================
-   SCROLL-REVEAL
-   ============================================================ */
-
-.reveal {
-  opacity: 0;
-  transform: translateY(28px);
-  transition: opacity 0.9s var(--ease), transform 0.9s var(--ease);
-  will-change: opacity, transform;
-}
-
-.reveal.in-view {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-.reveal--left  { transform: translateX(-28px); }
-.reveal--right { transform: translateX( 28px); }
-.reveal--left.in-view, .reveal--right.in-view { transform: translateX(0); }
-
-.reveal[data-delay="1"].in-view { transition-delay: 0.1s; }
-.reveal[data-delay="2"].in-view { transition-delay: 0.2s; }
-.reveal[data-delay="3"].in-view { transition-delay: 0.3s; }
-.reveal[data-delay="4"].in-view { transition-delay: 0.4s; }
-
-/* Staggered child reveals */
-.reveal-stagger > * {
-  opacity: 0;
-  transform: translateY(20px);
-  transition: opacity 0.7s var(--ease), transform 0.7s var(--ease);
-}
-
-.reveal-stagger.in-view > *             { opacity: 1; transform: translateY(0); }
-.reveal-stagger.in-view > *:nth-child(1){ transition-delay: 0.05s; }
-.reveal-stagger.in-view > *:nth-child(2){ transition-delay: 0.15s; }
-.reveal-stagger.in-view > *:nth-child(3){ transition-delay: 0.25s; }
-.reveal-stagger.in-view > *:nth-child(4){ transition-delay: 0.35s; }
-.reveal-stagger.in-view > *:nth-child(5){ transition-delay: 0.45s; }
-.reveal-stagger.in-view > *:nth-child(6){ transition-delay: 0.55s; }
-
-/* ============================================================
-   SECTION NUMBER TAGS
-   ============================================================ */
-
-.section-tag {
-  display: inline-block;
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 3px;
-  text-transform: uppercase;
-  color: var(--accent);
-  padding: 6px 12px;
-  border: 1px solid rgba(255,189,57,0.3);
-  border-radius: 999px;
-  margin-bottom: 1rem;
-  background: rgba(255,189,57,0.06);
-}
-
-.section-tag .dot {
-  display: inline-block;
-  width: 6px; height: 6px;
-  border-radius: 50%;
-  background: var(--accent);
-  margin-right: 8px;
-  vertical-align: middle;
-  box-shadow: 0 0 8px var(--accent);
-  animation: tag-pulse 1.8s ease-in-out infinite;
-}
-
-@keyframes tag-pulse {
-  0%, 100% { opacity: 1; transform: scale(1); }
-  50%      { opacity: 0.6; transform: scale(0.8); }
-}
-
-/* ============================================================
-   MARQUEE (Skills ticker before About)
-   ============================================================ */
-
-.marquee {
-  overflow: hidden;
-  border-top: 1px solid var(--line);
-  border-bottom: 1px solid var(--line);
-  padding: 18px 0;
-  background: rgba(255,255,255,0.02);
-  margin: 0;
-}
-
-.marquee-track {
-  display: flex;
-  gap: 56px;
-  width: max-content;
-  animation: marquee 38s linear infinite;
-}
-
-.marquee-track span {
-  font-size: 1.4rem;
-  font-weight: 700;
-  color: var(--ink-2);
-  letter-spacing: 1px;
-  white-space: nowrap;
-  text-transform: uppercase;
-  transition: color 0.3s ease;
-}
-
-.marquee-track span em {
-  color: var(--accent);
-  font-style: normal;
-  margin-right: 56px;
-  font-size: 1.2rem;
-  opacity: 0.7;
-}
-
-.marquee:hover .marquee-track { animation-play-state: paused; }
-
-@keyframes marquee {
-  from { transform: translateX(0); }
-  to   { transform: translateX(-50%); }
-}
-
-/* ============================================================
-   EXTRAS — MICRO INTERACTIONS
-   ============================================================ */
-
-.btn.btn-white.btn-outline-white {
-  background: transparent !important;
-  border: 2px solid rgba(255,255,255,0.6) !important;
-  color: #fff !important;
-  border-radius: 999px !important;
-  padding: 14px 32px !important;
-  letter-spacing: 2.5px;
-}
-
-.btn.btn-white.btn-outline-white:hover {
-  background: var(--accent) !important;
-  border-color: var(--accent) !important;
-  color: #0b0d10 !important;
-  box-shadow: 0 12px 30px rgba(255,189,57,0.35) !important;
-}
-
-.btn-primary {
-  border-radius: 999px !important;
-}
-
-/* Animated arrow shimmer on project card CTA */
-.blog-entry .heading a::after {
-  content: '\00a0\2192';
-  display: inline-block;
-  opacity: 0;
-  transform: translateX(-6px);
-  transition: opacity 0.35s var(--ease), transform 0.35s var(--ease);
-  color: var(--accent);
-}
-
-.blog-entry:hover .heading a::after {
-  opacity: 1;
-  transform: translateX(0);
-}
-
-/* Counter wrap numbers */
-.ftco-counter .text strong.number { font-size: 2.5rem; font-weight: 800; }
-
-/* ============================================================
-   FEATURED PROJECT CHIPS (Harold & Crew card)
-   ============================================================ */
-
-.project-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-top: 1rem !important;
-}
-
-.chip {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 7px 14px;
-  border-radius: 999px;
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.5px;
-  text-transform: uppercase;
-  background: rgba(255,255,255,0.05);
-  color: var(--ink-1);
-  border: 1px solid var(--line);
-  transition: all 0.3s var(--ease);
-  text-decoration: none;
-}
-
-.chip svg {
-  width: 13px;
-  height: 13px;
-  stroke: currentColor;
-  stroke-width: 2;
-  fill: none;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-.chip:hover {
-  background: rgba(255,189,57,0.15);
-  border-color: rgba(255,189,57,0.35);
-  color: var(--accent);
-  transform: translateY(-2px);
-  text-decoration: none;
-  box-shadow: 0 8px 18px rgba(255,189,57,0.15);
-}
-
-.chip-primary {
-  background: linear-gradient(135deg, var(--accent) 0%, var(--accent-soft) 100%);
-  color: #0b0d10 !important;
-  border-color: transparent;
-}
-
-.chip-primary svg { stroke: #0b0d10; }
-
-.chip-primary:hover {
-  transform: translateY(-2px) scale(1.03);
-  color: #0b0d10 !important;
-  box-shadow: 0 10px 24px rgba(255,189,57,0.35);
-  filter: brightness(1.05);
-}
-
-/* Add subtle accent chip above each heading-section h2 when tagged */
-.heading-section .section-tag { margin-bottom: 0.8rem; }
-
-/* Slight media-query tuning */
-@media (max-width: 768px) {
-  .ambient-fx .orb { filter: blur(60px); }
-  .hero-corner { width: 28px; height: 28px; }
-  .scroll-indicator { display: none; }
-}
-
-/* ============================================================
-   FADE-IN entrance for hero text on first load
-   ============================================================ */
-
-.hero .text > * {
-  opacity: 0;
-  transform: translateY(16px);
-  animation: hero-rise 0.9s var(--ease) forwards;
-}
-.hero .text .subheading { animation-delay: 0.1s; }
-.hero .text h1          { animation-delay: 0.25s; }
-.hero .text #typing-animation { animation-delay: 0.45s; }
-.hero .text h2          { animation-delay: 0.6s; }
-.hero .text p           { animation-delay: 0.75s; }
-
-@keyframes hero-rise {
-  to { opacity: 1; transform: translateY(0); }
-}
-
-</style>
-
-
-  </head>
-  <body data-spy="scroll" data-target=".site-navbar-target" data-offset="300">
-
-    <!-- Ambient background FX (fixed, behind everything) -->
-    <div class="ambient-fx" aria-hidden="true">
-      <div class="orb orb--1"></div>
-      <div class="orb orb--2"></div>
-      <div class="orb orb--3"></div>
-      <div class="grid"></div>
-      <div class="noise"></div>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nikhil Khanal · AI, security and product design</title>
+  <meta name="description" content="Nikhil Khanal is a Computer Science graduate student and teaching assistant at Bowling Green State University, working on AI for cybersecurity, with a background in UI/UX design and project management.">
+  <meta property="og:title" content="Nikhil Khanal">
+  <meta property="og:description" content="AI for cybersecurity research, product design and project management.">
+  <meta property="og:image" content="assets/img/nikhil-portrait.jpg">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400..600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="#top">Nikhil Khanal</a>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav class="nav" id="nav">
+      <a href="#research">Research</a>
+      <a href="#work">Work</a>
+      <a href="#design">Design</a>
+      <a href="#experience">Experience</a>
+      <a href="#about">About</a>
+      <a href="assets/Nikhil-Khanal-CV.pdf" target="_blank" rel="noopener">CV</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- Intro -->
+  <div class="hero">
+    <div class="wrap">
+      <div>
+        <p class="eyebrow">MS Computer Science · Bowling Green State University</p>
+        <h1>I work where AI, security and <em>people</em> meet.</h1>
+        <p class="lead">I'm a graduate student and teaching assistant researching whether AI results in security can be trusted. Before grad school I designed products for clients, ran agile projects and taught, so I care as much about the people using a system as how it works under the hood.</p>
+        <div class="hero-meta">
+          <span>Bowling Green, Ohio</span>
+          <span>From Kathmandu, Nepal</span>
+          <span>Open to summer 2027 internships</span>
+        </div>
+        <div class="actions">
+          <a class="btn primary" href="#research">See my work</a>
+          <a class="btn ghost" href="assets/Nikhil-Khanal-CV.pdf" target="_blank" rel="noopener">Download CV</a>
+        </div>
+      </div>
+      <figure class="portrait">
+        <img src="assets/img/nikhil-portrait.jpg" alt="Portrait of Nikhil Khanal" width="600" height="600">
+      </figure>
     </div>
+  </div>
 
-    <!-- Cursor glow follower -->
-    <div class="cursor-glow" aria-hidden="true"></div>
+  <!-- Research -->
+  <section id="research">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">01 · Research</p>
+          <h2>Current research</h2>
+        </div>
+        <p>My research sits between AI and security: checking whether deep-learning results hold up, and finding problems in the instructions we give AI agents.</p>
+      </div>
 
-    <!-- Sticky vertical social rail -->
-    <aside class="social-rail" aria-label="Social links">
-      <a href="https://www.linkedin.com/in/iamnikhilkhanal7/" target="_blank" rel="noopener" aria-label="LinkedIn">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5C4.98 4.88 3.87 6 2.5 6S0 4.88 0 3.5 1.11 1 2.48 1s2.5 1.12 2.5 2.5zM.27 8h4.46V24H.27V8zm7.54 0h4.28v2.18h.06c.6-1.14 2.07-2.34 4.26-2.34 4.56 0 5.4 3 5.4 6.9V24h-4.47v-7.2c0-1.72-.03-3.94-2.4-3.94-2.4 0-2.77 1.87-2.77 3.8V24H7.8V8z"/></svg>
-      </a>
-      <a href="https://www.instagram.com/nikhil.khanal" target="_blank" rel="noopener" aria-label="Instagram">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2c3.2 0 3.6 0 4.85.07 1.17.06 1.8.25 2.22.41.56.22.96.48 1.38.9.42.42.68.82.9 1.38.16.42.35 1.05.41 2.22.06 1.26.07 1.64.07 4.85s0 3.6-.07 4.85c-.06 1.17-.25 1.8-.41 2.22a3.7 3.7 0 0 1-.9 1.38 3.7 3.7 0 0 1-1.38.9c-.42.16-1.05.35-2.22.41-1.26.06-1.64.07-4.85.07s-3.6 0-4.85-.07c-1.17-.06-1.8-.25-2.22-.41a3.7 3.7 0 0 1-1.38-.9 3.7 3.7 0 0 1-.9-1.38c-.16-.42-.35-1.05-.41-2.22C2.2 15.6 2.2 15.2 2.2 12s0-3.6.07-4.85c.06-1.17.25-1.8.41-2.22.22-.56.48-.96.9-1.38.42-.42.82-.68 1.38-.9.42-.16 1.05-.35 2.22-.41C8.4 2.2 8.8 2.2 12 2.2zm0 2A10 10 0 1 0 12 22a10 10 0 0 0 0-20zm0 3.3a4.5 4.5 0 1 1 0 9 4.5 4.5 0 0 1 0-9zm0 1.8a2.7 2.7 0 1 0 0 5.4 2.7 2.7 0 0 0 0-5.4zm5.2-2.4a1.05 1.05 0 1 1 0 2.1 1.05 1.05 0 0 1 0-2.1z"/></svg>
-      </a>
-      <a href="https://github.com/iamnikhil7" target="_blank" rel="noopener" aria-label="GitHub">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5A11.5 11.5 0 0 0 .5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56v-2.1c-3.2.7-3.87-1.37-3.87-1.37-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.69 1.25 3.35.96.1-.74.4-1.25.73-1.54-2.55-.29-5.24-1.27-5.24-5.66 0-1.25.45-2.27 1.18-3.07-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.18 1.17a11.05 11.05 0 0 1 5.78 0c2.2-1.48 3.17-1.17 3.17-1.17.63 1.58.24 2.75.12 3.04.73.8 1.18 1.82 1.18 3.07 0 4.4-2.7 5.36-5.27 5.65.41.36.78 1.07.78 2.17v3.22c0 .31.21.67.79.56A11.5 11.5 0 0 0 23.5 12 11.5 11.5 0 0 0 12 .5z"/></svg>
-      </a>
-    </aside>
+      <div class="research">
+        <article>
+          <span class="num">01</span>
+          <div>
+            <h3>How much does ciphertext reveal?</h3>
+            <p class="meta">Computer Systems Security (CS 6210)<br>Instructor: Dr. Yan Wu<br>Aug 2026 to present</p>
+          </div>
+          <div>
+            <span class="status">Manuscript in preparation</span>
+            <p>We extend a public deep-learning pipeline that identifies which cipher produced a ciphertext, covering a wider set of block and stream ciphers and testing a Transformer model. A big part of the work is auditing the evaluation for data leakage, to see whether reported accuracy reflects real generalization or overlap between training and test data.</p>
+            <div class="tags"><span class="tag">Deep learning</span><span class="tag">Cryptanalysis</span><span class="tag">Data leakage</span><span class="tag">IEEE paper</span></div>
+          </div>
+        </article>
 
-    <nav class="navbar navbar-expand-lg navbar-dark ftco_navbar ftco-navbar-light site-navbar-target" id="ftco-navbar">
-	    <div class="container">
-	      <a class="navbar-brand" href="index.html">Nikhil Khanal</a>
-	      <button class="navbar-toggler js-fh5co-nav-toggle fh5co-nav-toggle" type="button" data-toggle="collapse" data-target="#ftco-nav" aria-controls="ftco-nav" aria-expanded="false" aria-label="Toggle navigation">
-	        <span class="oi oi-menu"></span> Menu
-	      </button>
+        <article>
+          <span class="num">02</span>
+          <div>
+            <h3>Smelly Skills</h3>
+            <p class="meta">Research Methods in CS (CS 5050)<br>Faculty mentor: Dr. Abbas Heydarnoori<br>Aug 2026 to present</p>
+          </div>
+          <div>
+            <span class="status">Manuscript in preparation</span>
+            <p>AI coding agents follow instructions written in SKILL.md files. We define "skill smells", quality problems in those files, by adapting code-smell research, then build detectors that combine rule-based checks with an open-weight LLM judge and test them against a hand-labeled dataset.</p>
+            <div class="tags"><span class="tag">AI agents</span><span class="tag">LLM evaluation</span><span class="tag">Software quality</span></div>
+          </div>
+        </article>
 
-	      <div class="collapse navbar-collapse" id="ftco-nav">
-	        <ul class="navbar-nav nav ml-auto">
-	          <li class="nav-item"><a href="#home-section" class="nav-link"><span>Home</span></a></li>
-	          <li class="nav-item"><a href="#about-section" class="nav-link"><span>About</span></a></li>
-	          <li class="nav-item"><a href="#resume-section" class="nav-link"><span>Resume</span></a></li>
-	          <li class="nav-item"><a href="#project-section" class="nav-link"><span>Projects</span></a></li>
-	          <li class="nav-item"><a href="#contact-section" class="nav-link"><span>Contact</span></a></li>
-			<li class="nav-item"><a href="https://sites.google.com/view/nikhilkhanal/home" class="nav-link"><span>Design Portfolio</span></a></li>
-	        </ul>
-	      </div>
-	    </div>
-	  </nav>
-	  <section id="home-section" class="hero">
-		  <!-- Hero corner brackets & floating accents -->
-		  <span class="hero-corner hero-corner--tl" aria-hidden="true"></span>
-		  <span class="hero-corner hero-corner--tr" aria-hidden="true"></span>
-		  <span class="hero-corner hero-corner--bl" aria-hidden="true"></span>
-		  <span class="hero-corner hero-corner--br" aria-hidden="true"></span>
-		  <div class="hero-accents" aria-hidden="true">
-		    <span class="dot dot--a"></span>
-		    <span class="dot dot--b"></span>
-		    <span class="dot dot--c"></span>
-		    <span class="dot dot--d"></span>
-		    <span class="dot dot--e"></span>
-		  </div>
-		  <div class="home-slider  owl-carousel">
-	       <div class="slider-item ">
-	      	<div class="overlay"></div>
-	         <div class="container">
-	          <div class="row d-md-flex no-gutters slider-text align-items-end justify-content-end" data-scrollax-parent="true">
-	          	<div class="one-third js-fullheight order-md-last img" style="background-image:url(images/about.png);">
-	          	 <div class="overlay"></div>
-	          	</div>
-		          <div class="one-forth d-flex  align-items-center ftco-animate" data-scrollax=" properties: { translateY: '70%' }">
-		          	<div class="text">
-		          		<span class="subheading">Hello!</span>
-			            <h1 class="mb-4 mt-3">I'm <span>Nikhil Khanal</span></h1>
-
-						<!-- Element to contain animated typing -->
-						<span id="typing-animation"></span>
-
-						<script>
-
-						// Initialize the typing animation
-						const typingAnimationElement = document.getElementById('typing-animation');
-
-						const typingTexts = [
-						'Designer',
-						'Developer',
-						'Project Manager',
-						'Data Analyst',
-						'Teacher',
-						];
-
-						let textIndex = 0;
-
-						function typeText(text, charIndex, callback) {
-						if (charIndex < text.length) {
-							typingAnimationElement.textContent += text[charIndex];
-							setTimeout(() => typeText(text, charIndex + 1, callback), 120);
-						} else {
-							setTimeout(callback, 1800);
-						}
-						}
-
-						function deleteText(callback) {
-						const current = typingAnimationElement.textContent;
-						if (current.length > 0) {
-							typingAnimationElement.textContent = current.slice(0, -1);
-							setTimeout(() => deleteText(callback), 60);
-						} else {
-							setTimeout(callback, 300);
-						}
-						}
-
-						function animateLoop() {
-						typeText(typingTexts[textIndex], 0, () => {
-							deleteText(() => {
-							textIndex = (textIndex + 1) % typingTexts.length;
-							animateLoop();
-							});
-						});
-						}
-
-						animateLoop();
-
-						</script>
-
-						<br>
-						<br>
-			            <h2>An Experienced Information Architecture - UI/UX</h2>
-						<!-- <h2 class="d-flex" style="margin-bottom: 0">With over 5 years of experience</h2> -->
-						<!-- <br> -->
-			            <p>
-							<a href="https://github.com/iamnikhil7" class="btn btn-white btn-outline-white py-3 px-4">My work</a></p>
-		            </div>
-		          </div>
-	        	</div>
-	        </div>
-	      </div>
-		</div>
-		  <!-- Scroll indicator -->
-		  <div class="scroll-indicator" aria-hidden="true">
-		    <div class="mouse"></div>
-		    <span>Scroll</span>
-		  </div>
-    </section>
-
-    <!-- Skills / keywords marquee -->
-    <div class="marquee" aria-hidden="true">
-      <div class="marquee-track">
-        <span>UI / UX Design <em>&bull;</em></span>
-        <span>Information Architecture <em>&bull;</em></span>
-        <span>Figma <em>&bull;</em></span>
-        <span>Project Management <em>&bull;</em></span>
-        <span>Data Analysis <em>&bull;</em></span>
-        <span>Power BI <em>&bull;</em></span>
-        <span>Python <em>&bull;</em></span>
-        <span>PHP &amp; MySQL <em>&bull;</em></span>
-        <span>Machine Learning <em>&bull;</em></span>
-        <span>Scrum / Kanban <em>&bull;</em></span>
-        <span>UI / UX Design <em>&bull;</em></span>
-        <span>Information Architecture <em>&bull;</em></span>
-        <span>Figma <em>&bull;</em></span>
-        <span>Project Management <em>&bull;</em></span>
-        <span>Data Analysis <em>&bull;</em></span>
-        <span>Power BI <em>&bull;</em></span>
-        <span>Python <em>&bull;</em></span>
-        <span>PHP &amp; MySQL <em>&bull;</em></span>
-        <span>Machine Learning <em>&bull;</em></span>
-        <span>Scrum / Kanban <em>&bull;</em></span>
+        <article>
+          <span class="num">03</span>
+          <div>
+            <h3>From manual records to digital systems</h3>
+            <p class="meta">Research Assistant<br>Supervised by Dr. Sushma Dahal, Georgia State University<br>2025</p>
+          </div>
+          <div>
+            <span class="status">Submitted · Journal of Karnali Academy of Science</span>
+            <p>A study comparing manual and digital record-keeping in healthcare. I built and deployed the appointment management system used as the study platform, then collected data from doctors, patients and staff through usage logs and validated surveys.</p>
+            <div class="links">
+              <a href="https://healthappointmentsystem.page.gd/" target="_blank" rel="noopener">Live system</a>
+              <a href="https://github.com/iamnikhil7/DAMS" target="_blank" rel="noopener">Code</a>
+            </div>
+          </div>
+        </article>
       </div>
     </div>
+  </section>
 
-    <section class="ftco-about img ftco-section ftco-no-pb" id="about-section">
-    	<div class="container">
-			<div class="row">
-				<div class="row d-flex align-items-stretch">
-				<!-- <div class="row d-flex"> -->
-					<div class="col-md-6 col-lg-5 d-flex">
-						<div class="img-about img d-flex align-items-stretch">
-							<div class="overlay">
-								<div class="row">
-									<div class="col-sm-6 col-md-5">
-									  <div class="about-img">
-										<img src="images/about-me.jpg" class="img-fluid rounded b-shadow-a" alt="">
-									  </div>
-									</div>
-									<!-- Details next to profile image -->
-									<div class="col-sm-6 col-md-7">
-									  <div class="about-info">
-										<p><span class="title-s">Name: </span> <span>Nikhil Khanal</span></p>
-										<p><span class="title-s">Job Role: </span> <span>Information Architect - UI/UX</span></p>
-										<p><span class="title-s">Experience: </span> <span>1 years</span></p>
-										<p><span class="title-s">Address: </span> <span>Kathmandu, Nepal</span></p>
-									  </div>
-									</div>
-								  </div>
+  <!-- Projects -->
+  <section id="work">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">02 · Selected work</p>
+          <h2>Things I've built</h2>
+        </div>
+        <p>Products, prototypes and systems projects. Each one is live or runnable, with the code on GitHub.</p>
+      </div>
 
-								<div class="skill-mf">
-								<span>Full-Stack Web Development (PHP, HTML/CSS, MySQL)</span> <span class="pull-right">90%</span>
-<div class="progress">
-    <div class="progress-bar" role="progressbar" style="width: 90%;" aria-valuenow="90" aria-valuemin="0"
-        aria-valuemax="100"></div>
-</div>
+      <div class="projects">
+        <article class="project">
+          <a class="shot" href="https://haroldandcrew-app-sigma.vercel.app" target="_blank" rel="noopener"><img src="assets/img/harold-and-crew.jpg" alt="Harold and Crew landing page" loading="lazy"></a>
+          <div class="body">
+            <p class="eyebrow">Product · Studio School Design x AI · 2026</p>
+            <h3>Harold &amp; Crew</h3>
+            <p>A gentle wellbeing companion that turns everyday patterns into small, doable next steps, with an AI coach and real-world group activities. Designed and built during the Design x AI fellowship, from user research to a working web app.</p>
+            <div class="links">
+              <a href="https://haroldandcrew-app-sigma.vercel.app" target="_blank" rel="noopener">Live app</a>
+              <a href="https://github.com/iamnikhil7/Harold-and-Crew" target="_blank" rel="noopener">Code</a>
+              <a href="https://www.studio-school.com/people/nikhil-khanal" target="_blank" rel="noopener">Fellowship</a>
+            </div>
+          </div>
+        </article>
 
-<span>UI/UX Design & Prototyping (Figma)</span> <span class="pull-right">92%</span>
-<div class="progress">
-    <div class="progress-bar" role="progressbar" style="width: 92%;" aria-valuenow="92" aria-valuemin="0"
-        aria-valuemax="100"></div>
-</div>
+        <article class="project">
+          <a class="shot" href="https://healthappointmentsystem.page.gd/" target="_blank" rel="noopener"><img src="assets/img/appointment-system.jpg" alt="Hospital appointment system home page" loading="lazy"></a>
+          <div class="body">
+            <p class="eyebrow">Web system · PHP, MySQL · 2023 to 2025</p>
+            <h3>Doctor Appointment Management System</h3>
+            <p>Started as a course prototype for Sukraraj Tropical Hospital in Kathmandu and grew into the platform for my record-keeping research: appointments, patient records, reports and role-based access for patients, doctors and admins.</p>
+            <div class="links">
+              <a href="https://healthappointmentsystem.page.gd/" target="_blank" rel="noopener">Live system</a>
+              <a href="https://github.com/iamnikhil7/DAMS" target="_blank" rel="noopener">Research version</a>
+              <a href="https://github.com/iamnikhil7/Summer-Project-DAMS" target="_blank" rel="noopener">Original prototype</a>
+            </div>
+          </div>
+        </article>
 
-<span>Machine Learning & Text Classification (Python)</span> <span class="pull-right">85%</span>
-<div class="progress">
-    <div class="progress-bar" role="progressbar" style="width: 85%;" aria-valuenow="85" aria-valuemin="0"
-        aria-valuemax="100"></div>
-</div>
+        <article class="project">
+          <a class="shot" href="https://iamnikhil7.github.io/os_from_scratch/" target="_blank" rel="noopener"><img src="assets/img/os-from-scratch.jpg" alt="The kernel running in the browser" loading="lazy"></a>
+          <div class="body">
+            <p class="eyebrow">Systems · C++, x86 assembly</p>
+            <h3>OS from scratch</h3>
+            <p>A small 32-bit kernel with its own memory segments, interrupt handling and keyboard driver, written without any standard library. You can boot it in your browser and type into it.</p>
+            <div class="links">
+              <a href="https://iamnikhil7.github.io/os_from_scratch/" target="_blank" rel="noopener">Boot it</a>
+              <a href="https://github.com/iamnikhil7/os_from_scratch" target="_blank" rel="noopener">Code</a>
+            </div>
+          </div>
+        </article>
 
-<span>Data Visualization (Power BI, Looker Studio)</span> <span class="pull-right">88%</span>
-<div class="progress">
-    <div class="progress-bar" role="progressbar" style="width: 88%;" aria-valuenow="88" aria-valuemin="0"
-        aria-valuemax="100"></div>
-</div>
+        <article class="project">
+          <div class="shot text-shot" aria-hidden="true">
+            <pre>$ python sentiment.py "the heater in my room is not working"
+Accuracy on the test set: 0.93
+The sentiment of the text is: <b>complain</b>
 
-<span>Operating System Development (C++, Assembly)</span> <span class="pull-right">80%</span>
-<div class="progress">
-    <div class="progress-bar" role="progressbar" style="width: 80%;" aria-valuenow="80" aria-valuemin="0"
-        aria-valuemax="100"></div>
-</div>
+$ python sentiment.py "can someone help me find the library"
+The sentiment of the text is: <b>help</b></pre>
+          </div>
+          <div class="body">
+            <p class="eyebrow">Machine learning · Python · 2024</p>
+            <h3>Text classifier</h3>
+            <p>A Multinomial Naive Bayes classifier written from scratch with NumPy. It sorts short messages into regular, help or complaint, and refuses to guess on gibberish.</p>
+            <div class="links">
+              <a href="https://github.com/iamnikhil7/mnb_textanalysis" target="_blank" rel="noopener">Code</a>
+            </div>
+          </div>
+        </article>
+      </div>
 
-<span>Project Management (Scrum, Kanban)</span> <span class="pull-right">85%</span>
-<div class="progress">
-    <div class="progress-bar" role="progressbar" style="width: 85%;" aria-valuenow="85" aria-valuemin="0"
-        aria-valuemax="100"></div>
-</div>
+      <div class="small-list">
+        <a href="https://vibe-mu-silk.vercel.app" target="_blank" rel="noopener"><span>Vibe Card: a shareable mood card</span><span>Next.js</span></a>
+        <a href="https://pause-app-ten.vercel.app" target="_blank" rel="noopener"><span>PAUSE: the first Harold prototype</span><span>Next.js</span></a>
+        <a href="https://iamnikhil7.github.io/Snake-Game/" target="_blank" rel="noopener"><span>Snake, playable in the browser</span><span>Python</span></a>
+        <a href="https://todo-list-g42g.onrender.com" target="_blank" rel="noopener"><span>To-do list with accounts</span><span>Django</span></a>
+        <a href="https://github.com/iamnikhil7/Daily-Expense-Record-keeping-System" target="_blank" rel="noopener"><span>Daily expense tracker</span><span>PHP</span></a>
+        <a href="https://github.com/iamnikhil7/college-projects" target="_blank" rel="noopener"><span>College Java projects</span><span>Java</span></a>
+      </div>
+    </div>
+  </section>
 
-<span>Research & Technical Writing</span> <span class="pull-right">87%</span>
-<div class="progress">
-    <div class="progress-bar" role="progressbar" style="width: 87%;" aria-valuenow="87" aria-valuemin="0"
-        aria-valuemax="100"></div>
-</div>
+  <!-- Design -->
+  <section id="design" class="design-band">
+    <div class="wrap">
+      <div>
+        <p class="eyebrow">03 · Design</p>
+        <h2>Interfaces for real clients</h2>
+        <p style="margin-top:20px">At Amoeba Labs I led UX for client projects: research, UX audits, usability testing and design systems in Figma, working directly with the people who would use and pay for the product. My design portfolio has the full case studies and some of my graphic work.</p>
+        <div class="actions" style="margin-top:28px">
+          <a class="btn" href="https://sites.google.com/view/nikhilkhanal/home" target="_blank" rel="noopener">Open design portfolio</a>
+        </div>
+      </div>
+      <ul>
+        <li><a href="https://sites.google.com/view/nikhilkhanal/project-page/project-saahitt" target="_blank" rel="noopener">Saahitt<small>Event planning and vendor booking</small></a></li>
+        <li><a href="https://sites.google.com/view/nikhilkhanal/project-page/project-findstaff" target="_blank" rel="noopener">FindStaff<small>Recruitment and relocation</small></a></li>
+        <li><a href="https://sites.google.com/view/nikhilkhanal/project-page/project-mindrisers" target="_blank" rel="noopener">Mindrisers<small>IT training website redesign</small></a></li>
+        <li><a href="https://sites.google.com/view/nikhilkhanal/project-page/project-town-country" target="_blank" rel="noopener">Town &amp; Country<small>Car accessories store</small></a></li>
+        <li><a href="https://sites.google.com/view/nikhilkhanal/project-page/project-gokarna" target="_blank" rel="noopener">Gokarna Forest Resort<small>Luxury hotel website revamp</small></a></li>
+        <li><a href="https://sites.google.com/view/nikhilkhanal/project-page/project-hotel-grand-continental" target="_blank" rel="noopener">Hotel Grand Continental<small>Hotel redesign concept</small></a></li>
+      </ul>
+    </div>
+  </section>
 
+  <!-- Experience -->
+  <section id="experience">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">04 · Experience</p>
+          <h2>Where I've worked</h2>
+        </div>
+        <p>Teaching, design, project management and research. The common thread is turning messy problems into something people can actually use.</p>
+      </div>
 
-<span>UI/UX Design (Figma)</span> <span class="pull-right">90%</span>
-<div class="progress">
-    <div class="progress-bar" role="progressbar" style="width: 90%;" aria-valuenow="90" aria-valuemin="0"
-        aria-valuemax="100"></div>
-</div>
-
-<span>Project Management Tools (Jira, Trello)</span> <span class="pull-right">88%</span>
-<div class="progress">
-    <div class="progress-bar" role="progressbar" style="width: 88%;" aria-valuenow="88" aria-valuemin="0"
-        aria-valuemax="100"></div>
-</div>								
-								</div>
-							</div>
-						</div>
-					</div>
-					
-					<div class="col-md-6 col-lg-7 pl-lg-5 pb-5">
-						<div class="row justify-content-start pb-3">
-							<div class="col-md-12 heading-section ftco-animate">
-								<span class="section-tag"><span class="dot"></span>01 &mdash; Who I am</span>
-								<h1 class="big">About</h1>
-								<h2 class="mb-4">About Me</h2>
-								
-								<p>Recent Information Management graduate with experience in UI/UX design, project management, and data analysis, skilled in creating user-friendly digital solutions and managing software projects.</p>
-								<ul class="about-info mt-4 px-md-0 px-2">
-								<li class="d-flex"><span>Profile:</span> <span>Information Management, UI/UX Design, Project Management, Data Analysis</span></li>
-<li class="d-flex"><span>Domain:</span> <span>Education, Technology, Publishing</span></li>
-<li class="d-flex"><span>Education:</span> <span>Bachelor of Information Management</span></li>
-<li class="d-flex"><span>Language:</span> <span>English, Nepali</span></li>
-<li class="d-flex"><span>BI Tools:</span> <span>Microsoft Power BI, Looker Studio</span></li>
-<li class="d-flex"><span>Other Skills:</span> <span>HTML, CSS, JavaScript, PHP, Python, Django, Laravel, MySQL, SQLite, Figma, Jira, Trello</span></li>
-<li class="d-flex"><span>Interest:</span> <span>UI/UX Design, Software Development, Teaching, Event Management</span></li>
-		
-								</ul>
-							</div>
-						</div>
-
-
-						<div class="counter-wrap ftco-animate d-flex mt-md-3">
-							<div class="text">
-								<p class="mb-4">
-									<span class="number" data-number="12">0</span> <span>+</span>
-									<span>&nbsp; Projects completed</span>
-								</p>
-								<p><a href="https://www.linkedin.com/in/iamnikhilkhanal7/" class="btn btn-primary py-3 px-3">LinkedIn</a></p>
-							</div>
-						</div>
-					</div>
-				</div>
-			</div>
-		</div>
-    </section>
-
-
-
-	
-    <section class="ftco-section ftco-no-pb" id="resume-section">
-    	<div class="container">
-    		<div class="row justify-content-center pb-5">
-          <div class="col-md-10 heading-section text-center ftco-animate">
-          	<span class="section-tag"><span class="dot"></span>02 &mdash; Journey</span>
-          	<h1 class="big big-2">Resume</h1>
-            <h2 class="mb-4">Resume</h2>
-            <p>Recent Information Management graduate with experience in UI/UX, project management, and data analysis, skilled in building practical software solutions and data-driven tools.</p>
+      <div class="timeline">
+        <div class="role">
+          <span class="when">Aug 2026 to now</span>
+          <div>
+            <h3>Graduate Teaching Assistant</h3>
+            <p class="org">Bowling Green State University · CS 2010, Fundamentals of Programming (C++)</p>
+            <p>Grade C++ programs for correctness and documentation, manage submissions through GitHub Classroom and Canvas, and give students clear written feedback.</p>
           </div>
         </div>
-
-		<div class="row">
-			<h1 class="big-4">Experience</h1>
-			<div class="underline"></div>
-		</div>
-		<br>
-		
-		<div class="row">
-    <div class="col-md-6">
-        <div class="resume-wrap ftco-animate">
-            <span class="date">Sep 2025 - Present</span>
-            <h2>Information Architect / UI-UX Designer</h2>
-            <span class="position">Amoeba Labs</span>
-            <p class="mt-4">Amoeba Labs specializes in creating innovative digital products and user experiences.
-                <ul>
-                    <li>Designed user interfaces for websites and mobile apps using Figma, maintaining consistency with style guides and design systems.</li>
-                    <li>Created wireframes, user flows, and interactive prototypes to communicate design ideas.</li>
-                    <li>Conducted user research and usability testing to inform UX decisions and improve product usability.</li>
-                    <li>Collaborated with developers, PMs, and designers to refine and implement features.</li>
-                </ul>
-            </p>
+        <div class="role">
+          <span class="when">Feb to May 2026</span>
+          <div>
+            <h3>Design x AI Fellow, Cohort 003</h3>
+            <p class="org">Studio School · Stanford Accelerator for Learning</p>
+            <p>The only fellow selected from Nepal. Trained in human-centered design (interviews, need finding, ethnographic research) and prototyped AI products in weekly studios led by Stanford d.school instructors.</p>
+            <p class="extra"><a href="https://www.studio-school.com/people/nikhil-khanal" target="_blank" rel="noopener">Profile and certificate ↗</a></p>
+          </div>
         </div>
-    </div>
-
-    <div class="col-md-6">
-        <div class="resume-wrap ftco-animate">
-            <span class="date">Dec 2024 - Aug 2025</span>
-            <h2>Math &amp; Computer Teacher / Grade Teacher</h2>
-            <span class="position">Rising Academy</span>
-            <p class="mt-4">Managed classroom activities and delivered engaging lessons for grades 5 to 8.
-                <ul>
-                    <li>Designed and taught Math and Computer classes focused on concept clarity, problem-solving, and real-life application.</li>
-                    <li>Supported students academic and personal development; maintained communication with parents and administration.</li>
-                </ul>
-            </p>
+        <div class="role">
+          <span class="when">Sep 2024 to May 2026</span>
+          <div>
+            <h3>UI/UX Designer, Information Architecture</h3>
+            <p class="org">Amoeba Labs</p>
+            <p>Led UX for client projects, ran user research and usability tests, and shipped AI-powered platforms and EdTech products with design systems in Figma. Worked directly with B2B clients on requirements, feedback and delivery.</p>
+          </div>
         </div>
-    </div>
-
-    <div class="col-md-6">
-        <div class="resume-wrap ftco-animate">
-            <span class="date">Jun 2024 - Sep 2024</span>
-            <h2>Project Manager Trainee</h2>
-            <span class="position">Bajra Technologies Pvt. Ltd.</span>
-            <p class="mt-4">Software company delivering tailored digital solutions.
-                <ul>
-                    <li>Led development of BizOS (in-house product), managing team workflow and delivery timelines.</li>
-                    <li>Implemented Scrum and Kanban; facilitated productive stand-ups and reviews.</li>
-                    <li>Leveraged Looker Studio to present sprint insights on performance and project activities.</li>
-                </ul>
-            </p>
+        <div class="role">
+          <span class="when">Dec 2024 to Aug 2025</span>
+          <div>
+            <h3>Math and Computer Teacher</h3>
+            <p class="org">Rising Academy</p>
+            <p>Taught math and computing for grades 5 to 8 and managed a class as grade teacher.</p>
+          </div>
         </div>
-    </div>
-
-    <div class="col-md-6">
-        <div class="resume-wrap ftco-animate">
-            <span class="date">Jan 2020 - Jan 2021</span>
-            <h2>Data Analyst</h2>
-            <span class="position">Dreamland Publication Pvt. Ltd.</span>
-            <p class="mt-4">Publishing company focused on educational materials.
-                <ul>
-                    <li>Analyzed book sales and financial data to produce actionable insights for performance optimization.</li>
-                    <li>Built Power BI dashboards (charts, graphs) to guide sales and financial strategies.</li>
-                    <li>Collaborated with sales and finance teams; refined reports using Power Query and DAX.</li>
-                </ul>
-            </p>
-        </div>
-    </div>
-</div>
-
-
-		<br>
-		<br>
-<div class="row">
-    <h1 class="big-4">Education</h1>
-    <div class="underline"></div>
-</div>
-<br>
-
-<div class="row">
-    <div class="col-md-6">
-        <div class="resume-wrap ftco-animate">
-            <span class="date">Oct 2019 - Dec 2024</span>
-            <h2>Bachelor of Information Management</h2>
-            <span class="position">Orchid International College</span>
-             <p class="mt-4">GPA: 3.71/4.0 <br>Relevant Coursework: Software Project Management, Software Engineering, Cybersecurity, Database Management System.</p>
-        </div>
-    </div>
-
-    <div class="col-md-6">
-        <div class="resume-wrap ftco-animate">
-            <span class="date">Aug 2017 - Apr 2019</span>
-            <h2>A Level</h2>
-            <span class="position">St. Xavier's College</span>
-            <p class="mt-4">Relevant Coursework: Physics, Chemistry, Mathematics, General Paper.</p>
-        </div>
-    </div>
-
-    <div class="col-md-6">
-        <div class="resume-wrap ftco-animate">
-            <span class="date">Apr 2007 - Jul 2017</span>
-            <h2>Grades 2 to 10</h2>
-            <span class="position">Pathshala Nepal Foundation</span>
-            <p class="mt-4">Relevant Coursework: General Primary, Secondary, and Higher Secondary courses.</p>
-        </div>
-    </div>
-</div>
-
-
-    		<div class="row justify-content-center mt-5">
-    			<div class="col-md-6 text-center ftco-animate">
-    				<p><a href="./Nikhil Khanal CV .pdf" class="btn btn-primary py-4 px-5">View CV</a></p>
-    			</div>
-    		</div>
-    	</div>
-    </section>
-
-   
-
-    <section class="ftco-section" id="project-section">
-      <div class="container">
-        <div class="row justify-content-center mb-5 pb-5">
-          <div class="col-md-7 heading-section text-center ftco-animate">
-            <span class="section-tag"><span class="dot"></span>03 &mdash; Work</span>
-            <h1 class="big big-2">Projects</h1>
-            <h2 class="mb-4">Projects</h2>
-           <p>Below are some of my key academic and research projects.</p>
-</div>
-</div>
-<div class="row d-flex">
-
-  <div class="col-md-4 d-flex ftco-animate">
-    <div class="blog-entry justify-content-end">
-      <a href="https://github.com/iamnikhil7/os_from_scratch.git" class="block-20 zoom-effect" style="background-image: url('images/proj_1.jpg');">
-      </a>
-      <div class="text mt-3 float-right d-block">
-        <h3 class="heading">
-          <a href="https://github.com/iamnikhil7/os_from_scratch.git">
-            Minimal Operating System Development
-          </a>
-        </h3>
-        <p>Developed a minimal OS from scratch using C++ and Assembly, implementing bootloader, kernel, interrupt handling, and keyboard input; produced a bootable ISO for emulator and hardware testing.</p>
-      </div>
-    </div>
-  </div>
-
-  <div class="col-md-4 d-flex ftco-animate">
-    <div class="blog-entry justify-content-end">
-      <a href="https://github.com/iamnikhil7/mnb_textanalysis.git" class="block-20 zoom-effect" style="background-image: url('images/proj_2.jpg');">
-      </a>
-      <div class="text mt-3 float-right d-block">
-        <h3 class="heading">
-          <a href="https://github.com/iamnikhil7/mnb_textanalysis.git" target="blank">
-            Multinomial Naïve Bayes Text Analysis
-          </a>
-        </h3>
-        <p>Implemented a text classification tool using Python, performing tokenization, stop-word removal, feature-vector generation, training, and evaluation.</p>
-      </div>
-    </div>
-  </div>
-
-  <div class="col-md-4 d-flex ftco-animate">
-    <div class="blog-entry justify-content-end">
-      <a href="https://healthappointmentsystem.page.gd/" class="block-20 zoom-effect" style="background-image: url('images/proj_3.jpg');">
-      </a>
-      <div class="text mt-3 float-right d-block">
-        <h3 class="heading">
-          <a href="https://healthappointmentsystem.page.gd/" target="blank">
-            Doctor Appointment Management System
-          </a>
-        </h3>
-        <p>Developed a prototype for Sukraraj Tropical Hospital using PHP, HTML/CSS, and MySQL; tested locally on XAMPP and built in Visual Studio Code.</p>
-      </div>
-    </div>
-  </div>
-
-</div>
-
-	<br>
-		<!-- added justify-content-center to center align the last two projects -->
-		<div class="row d-flex justify-content-center">
-
-  <!-- Bajra Technology Project Management Work -->
-  <div class="col-md-4 d-flex ftco-animate">
-    <div class="blog-entry justify-content-end">
-      <a href="#" class="block-20 zoom-effect" style="background-image: url('images/proj_4.jpg');">
-      </a>
-      <div class="text mt-3 float-right d-block">
-        <h3 class="heading">
-  <a href="bajra.html">
-    Bajra Technology - Project Management Trainee
-  </a>
-</h3>
-        <p>Handled project planning, tracking, and reporting. Coordinated across teams to ensure timely delivery of analytics projects and documented workflows for future reference.</p>
-      </div>
-    </div>
-  </div>
-
-  <!-- Amoeba Labs UI/UX Work -->
-  <div class="col-md-4 d-flex ftco-animate">
-    <div class="blog-entry justify-content-end">
-      <a href="#" class="block-20 zoom-effect" style="background-image: url('images/proj_5.jpg');">
-      </a>
-      <div class="text mt-3 float-right d-block">
-        <h3 class="heading">
-          <a href="https://www.figma.com/proto/fTOWuXLKeuj2cXEb8sA0xm/Nikhil-Portfolio?page-id=0%3A1&node-id=1-22183&viewport=777%2C637%2C0.22&t=Db55WsHDm0MMh18i-1&scaling=scale-down-width&content-scaling=fixed" target="blank" >
-          Amoeba Labs - UI/UX Designer & AI Design Work
-          </a>
-        </h3>
-        <p>Designed user interfaces and prototypes for web and mobile apps using Figma. Worked on AI-assisted design features and optimized user experience for client projects.</p>
-      </div>
-    </div>
-  </div>
-
-  <!-- College Project Reports Card -->
-<div class="col-md-4 d-flex ftco-animate">
-  <div class="blog-entry justify-content-end">
-    <a href="college-projects.html" class="block-20 zoom-effect" style="background-image: url('images/proj_6.jpg');">
-</a>
-
-    <div class="text mt-3 float-right d-block">
-      <h3 class="heading">
-        <a href="college-projects.html">College Project Reports</a>
-      </h3>
-      <p>Click to view Internship Report, Doctor Appointment Report, and Summer Project Presentation.</p>
-    </div>
-  </div>
-</div>
-
-
-</div>
-
-<br>
-<!-- Design Studio School — Harold & Crew -->
-<div class="row d-flex justify-content-center">
-  <div class="col-md-4 d-flex ftco-animate">
-    <div class="blog-entry justify-content-end">
-      <a href="https://harold-and-crew-app.vercel.app" target="_blank" rel="noopener" class="block-20 zoom-effect" style="background-image: url('images/proj_7.svg'); background-size: cover; background-position: center;">
-      </a>
-      <div class="text mt-3 float-right d-block">
-        <h3 class="heading">
-          <a href="https://harold-and-crew-app.vercel.app" target="_blank" rel="noopener">
-            Harold &amp; Crew &mdash; Design Studio School
-          </a>
-        </h3>
-        <p>
-          Collaborated with <a href="https://www.studio-school.com/" target="_blank" rel="noopener" style="color:#ffbd39;">Design Studio School</a> to design and ship <strong>Harold &amp; Crew</strong>, our flagship product. I led UI/UX, design systems, and component architecture &mdash; from research and wireframes in Figma through to a polished, responsive web app. Owned the visual language, micro-interactions, and the design-to-code handoff end-to-end.
-        </p>
-        <p class="project-links">
-          <a href="https://harold-and-crew-app.vercel.app" target="_blank" rel="noopener" class="chip chip-primary">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14L21 3M21 3h-6M21 3v6M5 5h4M5 19h14v-6"/></svg>
-            Live Product
-          </a>
-          <a href="https://github.com/iamnikhil7/Harold-and-Crew/tree/claude/rebuild-harold-crew-app-0UdRL" target="_blank" rel="noopener" class="chip">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5A11.5 11.5 0 0 0 .5 12c0 5.1 3.3 9.4 7.9 10.9.6.1.8-.25.8-.55V20.5c-3.2.7-3.9-1.4-3.9-1.4-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1 .1-.7.4-1.3.7-1.5-2.6-.3-5.2-1.3-5.2-5.7 0-1.3.4-2.3 1.2-3.1-.1-.3-.5-1.5.1-3 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.5.2 2.7.1 3 .7.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.2c0 .3.2.65.8.55A11.5 11.5 0 0 0 23.5 12 11.5 11.5 0 0 0 12 .5z"/></svg>
-            GitHub
-          </a>
-          <a href="https://www.studio-school.com/people/nikhil-khanal" target="_blank" rel="noopener" class="chip">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></svg>
-            Studio School
-          </a>
-        </p>
-      </div>
-    </div>
-  </div>
-</div>
-
-</div>
-
-</div>
-
-   </section>
-
-<section class="ftco-section ftco-no-pt ftco-no-pb ftco-counter img" id="section-counter">
-  <div class="container">
-    <div class="row d-md-flex align-items-center">
-      <div class="col-md d-flex justify-content-center counter-wrap ftco-animate">
-        <div class="block-18">
-          <div class="text">
-            <strong class="number" data-number="8">0</strong>
-            <span>Professional Achievements</span>
+        <div class="role">
+          <span class="when">Jun to Sep 2024</span>
+          <div>
+            <h3>Project Manager Trainee</h3>
+            <p class="org">Bajra Technologies</p>
+            <p>Supported agile projects through sprint planning and task tracking, wrote project charters, PRDs, WBS and RACI documents, and built Looker Studio dashboards for sprint reporting.</p>
+            <p class="extra"><a href="bajra.html">See the project documents →</a></p>
           </div>
         </div>
       </div>
-      <div class="col-md d-flex justify-content-center counter-wrap ftco-animate">
-        <div class="block-18">
-          <div class="text">
-            <strong class="number" data-number="10">0</strong>
-            <span>UI/UX Projects</span>
-          </div>
+
+      <div class="two-col">
+        <div>
+          <h3>Education</h3>
+          <ul class="plain-list">
+            <li><b>M.S. Computer Science, thesis track</b><span>Bowling Green State University · Aug 2026 to now · GPA 4.0</span></li>
+            <li><b>Bachelor of Information Management</b><span>Orchid International College, Kathmandu · 2019 to 2024 · GPA 3.71 · <a href="college-projects.html">Project reports</a></span></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Leadership</h3>
+          <ul class="plain-list">
+            <li><b>Graduate Student Senator, Computer Science</b><span>BGSU Graduate Student Senate · 2026 to now</span></li>
+            <li><b>Treasurer, Nepali Student Association</b><span>BGSU · 2026 to now</span></li>
+            <li><b>Founder and Treasurer, Club Orchid</b><span>Orchid International College · Blood drives with the Nepal Red Cross, events for 300 to 400 people</span></li>
+          </ul>
         </div>
       </div>
     </div>
-  </div>
+  </section>
 
-  <div class="ftco-section ftco-hireme img margin-top" style="background-image: url(images/bg_1.jpg)">
-    <div class="row justify-content-center">
-      <div class="col-md-7 ftco-animate text-center">
-        <h2>Explore more projects on <span>GitHub</span></h2>
-        <div class="heading">
-<h4>I develop data-driven solutions, create AI & ML models, and design UI/UX experiences to solve business problems and uncover insights</h4>
-          <br>
-          <p><a href="https://github.com/iamnikhil7" class="btn btn-primary py-3 px-5">Visit GitHub</a></p>
-        </div>
+  <!-- About -->
+  <section id="about" class="about">
+    <div class="wrap">
+      <figure>
+        <img src="assets/img/nikhil-mountains.jpg" alt="Nikhil in the Himalayas" width="720" height="799" loading="lazy">
+      </figure>
+      <div>
+        <p class="eyebrow">05 · About</p>
+        <h2 style="margin-bottom:24px">A bit more about me</h2>
+        <p>I grew up in Nepal and studied information management in Kathmandu, which taught me to see technology as part of a business and a team, not just code. Designing for clients showed me how much trust matters in a product, and that question followed me into security research.</p>
+        <p>Today I spend my days in Bowling Green reading papers, grading C++ and running experiments. Outside of that I represent CS grad students in the Senate, and help run the Nepali Student Association.</p>
+
+        <dl class="skills">
+          <div><dt>AI and security</dt><dd>Deep learning for cryptanalysis, data-leakage audits, LLM-based detection, model evaluation</dd></div>
+          <div><dt>Research</dt><dd>Research design, surveys and interviews, statistical analysis, LaTeX</dd></div>
+          <div><dt>Product</dt><dd>Agile and Scrum, PRDs, project charters, stakeholder communication, Jira</dd></div>
+          <div><dt>Design</dt><dd>Figma, user research, usability testing, information architecture, prototyping</dd></div>
+          <div><dt>Code</dt><dd>Python, C++, Java, JavaScript, TypeScript, React, PHP, MySQL, Git</dd></div>
+        </dl>
       </div>
     </div>
-  </div>
-</section>
+  </section>
 
-
-
-   <section class="ftco-section contact-section ftco-no-pb" id="contact-section">
-  <div class="container">
-    <div class="row justify-content-center mb-5 pb-3">
-      <div class="col-md-7 heading-section text-center ftco-animate">
-        <span class="section-tag"><span class="dot"></span>04 &mdash; Say Hi</span>
-        <h1 class="big big-2">Contact</h1>
-        <h2 class="mb-4">Contact Me</h2>
-        <p>Below are the details to reach out to me!</p>
+  <!-- Contact -->
+  <section id="contact" class="contact">
+    <div class="wrap">
+      <p class="eyebrow">06 · Contact</p>
+      <h2>Working on AI, security or a product that needs both? Let's talk.</h2>
+      <p class="lead">I'm looking for summer 2027 internships in cyber risk, security and AI, and technical product roles.</p>
+      <div class="contact-grid">
+        <div><small>Email</small><a href="mailto:khanaln@bgsu.edu">khanaln@bgsu.edu</a></div>
+        <div><small>Phone</small><a href="tel:+14193780838">+1 419 378 0838</a></div>
+        <div><small>LinkedIn</small><a href="https://www.linkedin.com/in/iamnikhilkhanal7/" target="_blank" rel="noopener">iamnikhilkhanal7</a></div>
+        <div><small>GitHub</small><a href="https://github.com/iamnikhil7" target="_blank" rel="noopener">iamnikhil7</a></div>
       </div>
     </div>
+  </section>
+</main>
 
-    <div class="row d-flex contact-info mb-5">
-      <div class="col-md-6 col-lg-3 d-flex ftco-animate">
-        <div class="align-self-stretch box p-4 text-center">
-          <div class="icon d-flex align-items-center justify-content-center">
-            <span class="icon-map-signs"></span>
-          </div>
-          <h3 class="mb-4">Address</h3>
-          <p>Kathmandu, Nepal</p>
-        </div>
-      </div>
-      <div class="col-md-6 col-lg-3 d-flex ftco-animate">
-        <div class="align-self-stretch box p-4 text-center">
-          <div class="icon d-flex align-items-center justify-content-center">
-            <span class="icon-phone2"></span>
-          </div>
-          <h3 class="mb-4">Contact Number</h3>
-          <p><a href="tel://+910000000000">+977 9861444367</a></p>
-        </div>
-      </div>
-      <div class="col-md-6 col-lg-3 d-flex ftco-animate">
-        <div class="align-self-stretch box p-4 text-center">
-          <div class="icon d-flex align-items-center justify-content-center">
-            <span class="icon-paper-plane"></span>
-          </div>
-          <h3 class="mb-4">Email Address</h3>
-          <p class="email-line"><a href="mailto:nikhilkhanal2001@gmail.com">nikhilkhanal2001@gmail.com</a></p>
-        </div>
-      </div>
-      <div class="col-md-6 col-lg-3 d-flex ftco-animate">
-        <div class="align-self-stretch box p-4 text-center">
-          <div class="icon d-flex align-items-center justify-content-center">
-            <span class="icon-globe"></span>
-          </div>
-          <p><a href="./Nikhil Khanal CV .pdf" download="Nikhil Khanal CV .pdf" target="_blank" rel="noopener">Download CV</a></p>
-    
-        </div>
-      </div>
-    </div>
-
-  
-    <br>
-    <ul class="ftco-footer-social list-unstyled d-flex justify-content-center align-items-center mb-0">
-      <li class="ftco-animate normal-txt">Find me on</li>
-      <li class="ftco-animate"><a href="https://www.linkedin.com/in/iamnikhilkhanal7/"><span class="icon-linkedin"></span></a></li>  
-      <li class="ftco-animate"><a href="https://www.instagram.com/nikhil.khanal"><span class="icon-instagram"></span></a></li>
-    </ul>
-    <br>
-  </div>
-</section>
-
-<footer class="ftco-footer ftco-section">
-  <div class="container">
-    <div class="row">
-      <div class="col-md-12 text-center">
-      
-      </div>
-    </div>
+<footer class="site-footer">
+  <div class="wrap">
+    <span>© <span id="year">2026</span> Nikhil Khanal</span>
+    <span><a href="https://sites.google.com/view/nikhilkhanal/home" target="_blank" rel="noopener">Design portfolio</a> · <a href="assets/Nikhil-Khanal-CV.pdf" target="_blank" rel="noopener">CV</a></span>
   </div>
 </footer>
 
-
-  <!-- loader -->
-  <div id="ftco-loader" class="show fullscreen"><svg class="circular" width="48px" height="48px"><circle class="path-bg" cx="24" cy="24" r="22" fill="none" stroke-width="4" stroke="#eeeeee"/><circle class="path" cx="24" cy="24" r="22" fill="none" stroke-width="4" stroke-miterlimit="10" stroke="#F96D00"/></svg></div>
-
-
-  <script src="js/jquery.min.js"></script>
-  <script src="js/jquery-migrate-3.0.1.min.js"></script>
-  <script src="js/popper.min.js"></script>
-  <script src="js/bootstrap.min.js"></script>
-  <script src="js/jquery.easing.1.3.js"></script>
-  <script src="js/jquery.waypoints.min.js"></script>
-  <script src="js/jquery.stellar.min.js"></script>
-  <script src="js/owl.carousel.min.js"></script>
-  <script src="js/jquery.magnific-popup.min.js"></script>
-  <script src="js/aos.js"></script>
-  <script src="js/jquery.animateNumber.min.js"></script>
-  <script src="js/scrollax.min.js"></script>
-  
-  <script src="js/main.js"></script>
-
-  <!-- Scroll to top button -->
-  <button id="back-to-top" aria-label="Back to top" title="Back to top">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 15 12 9 18 15"></polyline></svg>
-  </button>
-  <script>
-    /* ---------- Back to top ---------- */
-    (function () {
-      var btn = document.getElementById('back-to-top');
-      if (!btn) return;
-      var toggle = function () {
-        if (window.pageYOffset > 420) btn.classList.add('visible');
-        else btn.classList.remove('visible');
-      };
-      window.addEventListener('scroll', toggle, { passive: true });
-      btn.addEventListener('click', function () {
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-      });
-    })();
-
-    /* ---------- Cursor glow follower ---------- */
-    (function () {
-      var g = document.querySelector('.cursor-glow');
-      if (!g) return;
-      if (window.matchMedia('(hover: none)').matches) return;
-      var x = 0, y = 0, tx = 0, ty = 0, active = false;
-      window.addEventListener('mousemove', function (e) {
-        tx = e.clientX; ty = e.clientY;
-        if (!active) { g.classList.add('active'); active = true; }
-      });
-      window.addEventListener('mouseleave', function () {
-        g.classList.remove('active'); active = false;
-      });
-      function tick() {
-        x += (tx - x) * 0.12;
-        y += (ty - y) * 0.12;
-        g.style.transform = 'translate(' + x + 'px,' + y + 'px) translate(-50%,-50%)';
-        requestAnimationFrame(tick);
-      }
-      tick();
-    })();
-
-    /* ---------- Hero parallax on mouse move ---------- */
-    (function () {
-      var hero = document.getElementById('home-section');
-      if (!hero) return;
-      if (window.matchMedia('(hover: none)').matches) return;
-      var dots = hero.querySelectorAll('.hero-accents .dot');
-      hero.addEventListener('mousemove', function (e) {
-        var r = hero.getBoundingClientRect();
-        var nx = (e.clientX - r.left) / r.width - 0.5;
-        var ny = (e.clientY - r.top) / r.height - 0.5;
-        dots.forEach(function (d, i) {
-          var f = (i + 1) * 6;
-          d.style.transform = 'translate(' + (nx * f) + 'px,' + (ny * f) + 'px)';
-        });
-      });
-      hero.addEventListener('mouseleave', function () {
-        dots.forEach(function (d) { d.style.transform = ''; });
-      });
-    })();
-
-    /* ---------- Scroll-reveal with IntersectionObserver ---------- */
-    (function () {
-      var targets = [
-        '#about-section .heading-section',
-        '#about-section .img-about',
-        '#about-section .counter-wrap',
-        '#resume-section .heading-section',
-        '#resume-section .big-4',
-        '#resume-section .resume-wrap',
-        '#project-section .heading-section',
-        '#project-section .blog-entry',
-        '#section-counter .block-18',
-        '.ftco-hireme .ftco-animate',
-        '#contact-section .heading-section',
-        '#contact-section .box',
-        '.ftco-footer-social'
-      ];
-      var elements = document.querySelectorAll(targets.join(','));
-      elements.forEach(function (el, i) {
-        el.classList.add('reveal');
-        var d = (i % 4);
-        if (d) el.setAttribute('data-delay', String(d));
-      });
-      if (!('IntersectionObserver' in window)) {
-        elements.forEach(function (el) { el.classList.add('in-view'); });
-        return;
-      }
-      var io = new IntersectionObserver(function (entries) {
-        entries.forEach(function (e) {
-          if (e.isIntersecting) {
-            e.target.classList.add('in-view');
-            io.unobserve(e.target);
-          }
-        });
-      }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
-      elements.forEach(function (el) { io.observe(el); });
-    })();
-
-    /* ---------- Subtle tilt on project cards ---------- */
-    (function () {
-      if (window.matchMedia('(hover: none)').matches) return;
-      var cards = document.querySelectorAll('.blog-entry');
-      cards.forEach(function (card) {
-        card.addEventListener('mousemove', function (e) {
-          var r = card.getBoundingClientRect();
-          var nx = (e.clientX - r.left) / r.width - 0.5;
-          var ny = (e.clientY - r.top) / r.height - 0.5;
-          card.style.transform = 'perspective(900px) rotateX(' + (-ny * 4) + 'deg) rotateY(' + (nx * 4) + 'deg) translateY(-10px)';
-        });
-        card.addEventListener('mouseleave', function () {
-          card.style.transform = '';
-        });
-      });
-    })();
-  </script>
-
-  </body>
+<script src="assets/site.js"></script>
+</body>
 </html>
