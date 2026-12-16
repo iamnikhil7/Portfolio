@@ -71,7 +71,7 @@ p { margin: 0 0 1em; }
 .note { font-style: italic; color: var(--muted); font-size: 16px; }
 
 /* ── Hero ───────────────────────────────────────────── */
-.hero { padding: 56px 0 96px; }
+.hero { padding: 56px 0 24px; }
 .hero .wrap { display: grid; grid-template-columns: 1.35fr 1fr; gap: 72px; align-items: center; }
 .hero h1 { font-size: clamp(48px, 6.6vw, 84px); margin-bottom: 28px; }
 .hero h1 em { color: var(--accent); position: relative; white-space: nowrap; }
@@ -274,3 +274,6 @@ section { padding: 100px 0; }
 .project.featured .shot { aspect-ratio: 16 / 10; }
 .project.featured .body { padding: 0; }
 @media (max-width: 900px) { .project.featured { grid-template-columns: 1fr; gap: 0; } .project.featured .body { padding-top: 22px; } }
+
+/* Inline code in project descriptions */
+.project code { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: .88em; background: var(--paper-2); padding: 1px 6px; border-radius: 5px; color: var(--ink); }
