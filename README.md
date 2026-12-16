@@ -3,6 +3,7 @@
 My personal website: research in AI for cybersecurity, products I've built, client design work, and my experience in teaching, design and project management.
 
 **Live site:** [nikhilportfolio-omega.vercel.app](https://nikhilportfolio-omega.vercel.app)
+
 **Design portfolio:** [sites.google.com/view/nikhilkhanal](https://sites.google.com/view/nikhilkhanal/home) (UI/UX case studies and graphics)
 
 ## What's on the site
