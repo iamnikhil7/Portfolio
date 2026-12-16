@@ -31,14 +31,15 @@ bajra.html               Bajra traineeship documents
 college-projects.html    Undergraduate reports
 assets/
   site.css               All styles (colors and fonts are variables at the top)
-  site.js                Mobile menu and section highlighting
+  site.js                Mobile menu, section highlighting and scroll fade-ins
+  fonts/                 Self-hosted font files
   favicon.svg
   Nikhil-Khanal-CV.pdf   Current CV
-  img/                   Photos and project screenshots
+  img/                   Portrait (nikhil.webp) and project screenshots
 vercel.json              Redirects old CV links to the current CV
 ```
 
-Fonts are Source Serif 4, IBM Plex Sans and IBM Plex Mono from Google Fonts. The layout adapts to phones, tablets and desktops.
+Headings use Instrument Serif and body text uses Karla. Both are open source (SIL Open Font License) and served from `assets/fonts/`, so the site makes no outside font requests. The layout adapts to phones, tablets and desktops, and the fade-in animations switch off for anyone who has reduced motion turned on.
 
 ## Run it locally
 

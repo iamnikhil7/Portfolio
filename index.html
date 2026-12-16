@@ -3,16 +3,15 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Nikhil Khanal · AI, security and product design</title>
-  <meta name="description" content="Nikhil Khanal is a Computer Science graduate student and teaching assistant at Bowling Green State University, working on AI for cybersecurity, with a background in UI/UX design and project management.">
+  <title>Nikhil Khanal</title>
+  <meta name="description" content="Nikhil Khanal is a Computer Science graduate student and teaching assistant at Bowling Green State University, researching AI for cybersecurity, with a background in product design and project management.">
   <meta property="og:title" content="Nikhil Khanal">
   <meta property="og:description" content="AI for cybersecurity research, product design and project management.">
-  <meta property="og:image" content="assets/img/nikhil-portrait.jpg">
+  <meta property="og:image" content="assets/img/nikhil.webp">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400..600&display=swap" rel="stylesheet">
+  <link rel="preload" href="assets/fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/site.css">
+  <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
 
@@ -22,7 +21,7 @@
     <button class="nav-toggle" aria-expanded="false" aria-controls="nav">Menu</button>
     <nav class="nav" id="nav">
       <a href="#research">Research</a>
-      <a href="#work">Work</a>
+      <a href="#work">Projects</a>
       <a href="#design">Design</a>
       <a href="#experience">Experience</a>
       <a href="#about">About</a>
@@ -37,21 +36,20 @@
   <div class="hero">
     <div class="wrap">
       <div>
-        <p class="eyebrow">MS Computer Science · Bowling Green State University</p>
-        <h1>I work where AI, security and <em>people</em> meet.</h1>
-        <p class="lead">I'm a graduate student and teaching assistant researching whether AI results in security can be trusted. Before grad school I designed products for clients, ran agile projects and taught, so I care as much about the people using a system as how it works under the hood.</p>
-        <div class="hero-meta">
-          <span>Bowling Green, Ohio</span>
-          <span>From Kathmandu, Nepal</span>
-          <span>Open to summer 2027 internships</span>
-        </div>
-        <div class="actions">
-          <a class="btn primary" href="#research">See my work</a>
+        <p class="kicker reveal" style="--d:0">Hi, I'm Nikhil.</p>
+        <h1 class="reveal" style="--d:1">I like building technology people can <em>trust<svg class="squiggle" viewBox="0 0 200 20" preserveAspectRatio="none" aria-hidden="true"><path d="M2 14 C 40 4, 70 18, 105 9 S 170 4, 198 12"/></svg></em>.</h1>
+        <p class="intro reveal" style="--d:2">I'm a computer science grad student and teaching assistant at Bowling Green State University, where I research AI for cybersecurity. Before that I spent a few years designing products for clients, running agile projects and teaching middle school math, so I tend to think about the people using a system as much as the system itself.</p>
+        <div class="actions reveal" style="--d:3">
+          <a class="btn primary" href="#research">See my work <span class="arrow">→</span></a>
           <a class="btn ghost" href="assets/Nikhil-Khanal-CV.pdf" target="_blank" rel="noopener">Download CV</a>
         </div>
+        <p class="hero-facts reveal" style="--d:4">Based in Bowling Green, Ohio. Originally from Kathmandu, Nepal. Looking for summer 2027 internships.</p>
       </div>
-      <figure class="portrait">
-        <img src="assets/img/nikhil-portrait.jpg" alt="Portrait of Nikhil Khanal" width="600" height="600">
+      <figure class="portrait reveal" style="--d:2">
+        <div class="ring" aria-hidden="true"></div>
+        <div class="arch" aria-hidden="true"></div>
+        <img src="assets/img/nikhil.webp" alt="Portrait of Nikhil Khanal" width="900" height="840">
+        <figcaption><b>Nikhil Khanal</b>MS CS student at BGSU</figcaption>
       </figure>
     </div>
   </div>
@@ -59,51 +57,44 @@
   <!-- Research -->
   <section id="research">
     <div class="wrap">
-      <div class="section-head">
-        <div>
-          <p class="eyebrow">01 · Research</p>
-          <h2>Current research</h2>
-        </div>
-        <p>My research sits between AI and security: checking whether deep-learning results hold up, and finding problems in the instructions we give AI agents.</p>
+      <div class="section-head reveal">
+        <p class="kicker">Research</p>
+        <h2>What I'm working on</h2>
+        <p>I'm interested in whether we can trust what AI tells us in security: are the results real, and are the instructions we give AI agents any good?</p>
       </div>
 
       <div class="research">
-        <article>
-          <span class="num">01</span>
+        <article class="reveal">
           <div>
             <h3>How much does ciphertext reveal?</h3>
-            <p class="meta">Computer Systems Security (CS 6210)<br>Instructor: Dr. Yan Wu<br>Aug 2026 to present</p>
+            <p class="who">Computer Systems Security (CS 6210)<br>with Dr. Yan Wu, since Aug 2026</p>
           </div>
           <div>
-            <span class="status">Manuscript in preparation</span>
-            <p>We extend a public deep-learning pipeline that identifies which cipher produced a ciphertext, covering a wider set of block and stream ciphers and testing a Transformer model. A big part of the work is auditing the evaluation for data leakage, to see whether reported accuracy reflects real generalization or overlap between training and test data.</p>
-            <div class="tags"><span class="tag">Deep learning</span><span class="tag">Cryptanalysis</span><span class="tag">Data leakage</span><span class="tag">IEEE paper</span></div>
+            <p>Deep learning models can guess which cipher produced a piece of encrypted text. We're extending a public pipeline to more block and stream ciphers and testing a Transformer model. The part I care most about is the audit: checking whether high accuracy is real, or just overlap between training and test data.</p>
+            <p class="note">Paper in preparation</p>
           </div>
         </article>
 
-        <article>
-          <span class="num">02</span>
+        <article class="reveal">
           <div>
             <h3>Smelly Skills</h3>
-            <p class="meta">Research Methods in CS (CS 5050)<br>Faculty mentor: Dr. Abbas Heydarnoori<br>Aug 2026 to present</p>
+            <p class="who">Research Methods in CS (CS 5050)<br>with Dr. Abbas Heydarnoori, since Aug 2026</p>
           </div>
           <div>
-            <span class="status">Manuscript in preparation</span>
-            <p>AI coding agents follow instructions written in SKILL.md files. We define "skill smells", quality problems in those files, by adapting code-smell research, then build detectors that combine rule-based checks with an open-weight LLM judge and test them against a hand-labeled dataset.</p>
-            <div class="tags"><span class="tag">AI agents</span><span class="tag">LLM evaluation</span><span class="tag">Software quality</span></div>
+            <p>AI coding agents follow instructions written in SKILL.md files, and a lot of those files are messy. We borrow the idea of "code smells" to define what a badly written skill looks like, then build detectors that combine simple rules with an open-weight LLM judge.</p>
+            <p class="note">Paper in preparation</p>
           </div>
         </article>
 
-        <article>
-          <span class="num">03</span>
+        <article class="reveal">
           <div>
             <h3>From manual records to digital systems</h3>
-            <p class="meta">Research Assistant<br>Supervised by Dr. Sushma Dahal, Georgia State University<br>2025</p>
+            <p class="who">Research assistant with Dr. Sushma Dahal, Georgia State University, 2025</p>
           </div>
           <div>
-            <span class="status">Submitted · Journal of Karnali Academy of Science</span>
-            <p>A study comparing manual and digital record-keeping in healthcare. I built and deployed the appointment management system used as the study platform, then collected data from doctors, patients and staff through usage logs and validated surveys.</p>
-            <div class="links">
+            <p>A study comparing paper and digital record-keeping in healthcare. I built and deployed the appointment system that doctors, patients and staff used during the study, then gathered data from usage logs and surveys.</p>
+            <p class="note">Submitted to the Journal of Karnali Academy of Science</p>
+            <div class="links" style="margin-top:14px">
               <a href="https://healthappointmentsystem.page.gd/" target="_blank" rel="noopener">Live system</a>
               <a href="https://github.com/iamnikhil7/DAMS" target="_blank" rel="noopener">Code</a>
             </div>
@@ -114,85 +105,66 @@
   </section>
 
   <!-- Projects -->
-  <section id="work">
+  <section id="work" style="padding-top:20px">
     <div class="wrap">
-      <div class="section-head">
-        <div>
-          <p class="eyebrow">02 · Selected work</p>
-          <h2>Things I've built</h2>
-        </div>
-        <p>Products, prototypes and systems projects. Each one is live or runnable, with the code on GitHub.</p>
+      <div class="section-head reveal">
+        <p class="kicker">Projects</p>
+        <h2>Things I've made</h2>
+        <p>Everything here is live or runnable, and the code is on GitHub.</p>
       </div>
 
       <div class="projects">
-        <article class="project">
-          <a class="shot" href="https://haroldandcrew-app-sigma.vercel.app" target="_blank" rel="noopener"><img src="assets/img/harold-and-crew.jpg" alt="Harold and Crew landing page" loading="lazy"></a>
+        <article class="project featured reveal">
+          <a class="shot" href="https://haroldandcrew-app-sigma.vercel.app" target="_blank" rel="noopener"><img src="assets/img/harold-and-crew.jpg" alt="Harold and Crew home page" loading="lazy"></a>
           <div class="body">
-            <p class="eyebrow">Product · Studio School Design x AI · 2026</p>
+            <p class="meta">Studio School, Design x AI fellowship · 2026</p>
             <h3>Harold &amp; Crew</h3>
-            <p>A gentle wellbeing companion that turns everyday patterns into small, doable next steps, with an AI coach and real-world group activities. Designed and built during the Design x AI fellowship, from user research to a working web app.</p>
+            <p>A gentle wellbeing companion that turns everyday patterns into one small next step, with an AI coach and real group activities nearby. I took it from user interviews to a working web app during the fellowship.</p>
             <div class="links">
-              <a href="https://haroldandcrew-app-sigma.vercel.app" target="_blank" rel="noopener">Live app</a>
+              <a href="https://haroldandcrew-app-sigma.vercel.app" target="_blank" rel="noopener">Try it</a>
               <a href="https://github.com/iamnikhil7/Harold-and-Crew" target="_blank" rel="noopener">Code</a>
               <a href="https://www.studio-school.com/people/nikhil-khanal" target="_blank" rel="noopener">Fellowship</a>
             </div>
           </div>
         </article>
 
-        <article class="project">
+        <article class="project reveal">
           <a class="shot" href="https://healthappointmentsystem.page.gd/" target="_blank" rel="noopener"><img src="assets/img/appointment-system.jpg" alt="Hospital appointment system home page" loading="lazy"></a>
           <div class="body">
-            <p class="eyebrow">Web system · PHP, MySQL · 2023 to 2025</p>
-            <h3>Doctor Appointment Management System</h3>
-            <p>Started as a course prototype for Sukraraj Tropical Hospital in Kathmandu and grew into the platform for my record-keeping research: appointments, patient records, reports and role-based access for patients, doctors and admins.</p>
+            <p class="meta">PHP and MySQL · 2023 to 2025</p>
+            <h3>Hospital appointment system</h3>
+            <p>Started as a class project for Sukraraj Tropical Hospital in Kathmandu and grew into the platform for my research: bookings, patient records and reports for patients, doctors and admins.</p>
             <div class="links">
-              <a href="https://healthappointmentsystem.page.gd/" target="_blank" rel="noopener">Live system</a>
-              <a href="https://github.com/iamnikhil7/DAMS" target="_blank" rel="noopener">Research version</a>
-              <a href="https://github.com/iamnikhil7/Summer-Project-DAMS" target="_blank" rel="noopener">Original prototype</a>
+              <a href="https://healthappointmentsystem.page.gd/" target="_blank" rel="noopener">Try it</a>
+              <a href="https://github.com/iamnikhil7/DAMS" target="_blank" rel="noopener">Code</a>
             </div>
           </div>
         </article>
 
-        <article class="project">
-          <a class="shot" href="https://iamnikhil7.github.io/os_from_scratch/" target="_blank" rel="noopener"><img src="assets/img/os-from-scratch.jpg" alt="The kernel running in the browser" loading="lazy"></a>
+        <article class="project reveal">
+          <a class="shot" href="https://iamnikhil7.github.io/os_from_scratch/" target="_blank" rel="noopener"><img src="assets/img/os-from-scratch.jpg" alt="A small operating system running in the browser" loading="lazy"></a>
           <div class="body">
-            <p class="eyebrow">Systems · C++, x86 assembly</p>
-            <h3>OS from scratch</h3>
-            <p>A small 32-bit kernel with its own memory segments, interrupt handling and keyboard driver, written without any standard library. You can boot it in your browser and type into it.</p>
+            <p class="meta">C++ and assembly</p>
+            <h3>An operating system from scratch</h3>
+            <p>A tiny 32-bit kernel with its own memory segments, interrupts and keyboard driver, no libraries. It boots right in your browser, and you can type into it.</p>
             <div class="links">
               <a href="https://iamnikhil7.github.io/os_from_scratch/" target="_blank" rel="noopener">Boot it</a>
               <a href="https://github.com/iamnikhil7/os_from_scratch" target="_blank" rel="noopener">Code</a>
             </div>
           </div>
         </article>
-
-        <article class="project">
-          <div class="shot text-shot" aria-hidden="true">
-            <pre>$ python sentiment.py "the heater in my room is not working"
-Accuracy on the test set: 0.93
-The sentiment of the text is: <b>complain</b>
-
-$ python sentiment.py "can someone help me find the library"
-The sentiment of the text is: <b>help</b></pre>
-          </div>
-          <div class="body">
-            <p class="eyebrow">Machine learning · Python · 2024</p>
-            <h3>Text classifier</h3>
-            <p>A Multinomial Naive Bayes classifier written from scratch with NumPy. It sorts short messages into regular, help or complaint, and refuses to guess on gibberish.</p>
-            <div class="links">
-              <a href="https://github.com/iamnikhil7/mnb_textanalysis" target="_blank" rel="noopener">Code</a>
-            </div>
-          </div>
-        </article>
       </div>
 
-      <div class="small-list">
-        <a href="https://vibe-mu-silk.vercel.app" target="_blank" rel="noopener"><span>Vibe Card: a shareable mood card</span><span>Next.js</span></a>
-        <a href="https://pause-app-ten.vercel.app" target="_blank" rel="noopener"><span>PAUSE: the first Harold prototype</span><span>Next.js</span></a>
-        <a href="https://iamnikhil7.github.io/Snake-Game/" target="_blank" rel="noopener"><span>Snake, playable in the browser</span><span>Python</span></a>
-        <a href="https://todo-list-g42g.onrender.com" target="_blank" rel="noopener"><span>To-do list with accounts</span><span>Django</span></a>
-        <a href="https://github.com/iamnikhil7/Daily-Expense-Record-keeping-System" target="_blank" rel="noopener"><span>Daily expense tracker</span><span>PHP</span></a>
-        <a href="https://github.com/iamnikhil7/college-projects" target="_blank" rel="noopener"><span>College Java projects</span><span>Java</span></a>
+      <div class="more reveal">
+        <h3>Smaller things</h3>
+        <ul>
+          <li><a href="https://github.com/iamnikhil7/mnb_textanalysis" target="_blank" rel="noopener"><span>A text classifier written from scratch</span><span>Python</span></a></li>
+          <li><a href="https://vibe-mu-silk.vercel.app" target="_blank" rel="noopener"><span>Vibe Card, a shareable mood card</span><span>Next.js</span></a></li>
+          <li><a href="https://pause-app-ten.vercel.app" target="_blank" rel="noopener"><span>PAUSE, the first Harold prototype</span><span>Next.js</span></a></li>
+          <li><a href="https://iamnikhil7.github.io/Snake-Game/" target="_blank" rel="noopener"><span>Snake, playable in the browser</span><span>Python</span></a></li>
+          <li><a href="https://todo-list-g42g.onrender.com" target="_blank" rel="noopener"><span>A to-do list with accounts</span><span>Django</span></a></li>
+          <li><a href="https://github.com/iamnikhil7/college-projects" target="_blank" rel="noopener"><span>College Java projects</span><span>Java</span></a></li>
+        </ul>
       </div>
     </div>
   </section>
@@ -200,21 +172,21 @@ The sentiment of the text is: <b>help</b></pre>
   <!-- Design -->
   <section id="design" class="design-band">
     <div class="wrap">
-      <div>
-        <p class="eyebrow">03 · Design</p>
+      <div class="reveal">
+        <p class="kicker">Design</p>
         <h2>Interfaces for real clients</h2>
-        <p style="margin-top:20px">At Amoeba Labs I led UX for client projects: research, UX audits, usability testing and design systems in Figma, working directly with the people who would use and pay for the product. My design portfolio has the full case studies and some of my graphic work.</p>
-        <div class="actions" style="margin-top:28px">
-          <a class="btn" href="https://sites.google.com/view/nikhilkhanal/home" target="_blank" rel="noopener">Open design portfolio</a>
+        <p>At Amoeba Labs I led UX on client projects: interviews, usability tests, audits and design systems in Figma, usually talking directly with the people paying for the product. The full case studies, plus some of my graphic work, live in my design portfolio.</p>
+        <div class="actions" style="margin-top:30px">
+          <a class="btn" href="https://sites.google.com/view/nikhilkhanal/home" target="_blank" rel="noopener">Open design portfolio <span class="arrow">→</span></a>
         </div>
       </div>
-      <ul>
-        <li><a href="https://sites.google.com/view/nikhilkhanal/project-page/project-saahitt" target="_blank" rel="noopener">Saahitt<small>Event planning and vendor booking</small></a></li>
-        <li><a href="https://sites.google.com/view/nikhilkhanal/project-page/project-findstaff" target="_blank" rel="noopener">FindStaff<small>Recruitment and relocation</small></a></li>
-        <li><a href="https://sites.google.com/view/nikhilkhanal/project-page/project-mindrisers" target="_blank" rel="noopener">Mindrisers<small>IT training website redesign</small></a></li>
-        <li><a href="https://sites.google.com/view/nikhilkhanal/project-page/project-town-country" target="_blank" rel="noopener">Town &amp; Country<small>Car accessories store</small></a></li>
-        <li><a href="https://sites.google.com/view/nikhilkhanal/project-page/project-gokarna" target="_blank" rel="noopener">Gokarna Forest Resort<small>Luxury hotel website revamp</small></a></li>
-        <li><a href="https://sites.google.com/view/nikhilkhanal/project-page/project-hotel-grand-continental" target="_blank" rel="noopener">Hotel Grand Continental<small>Hotel redesign concept</small></a></li>
+      <ul class="reveal">
+        <li><a href="https://sites.google.com/view/nikhilkhanal/project-page/project-saahitt" target="_blank" rel="noopener"><b>Saahitt</b><span>Event and vendor booking</span></a></li>
+        <li><a href="https://sites.google.com/view/nikhilkhanal/project-page/project-findstaff" target="_blank" rel="noopener"><b>FindStaff</b><span>Recruitment and relocation</span></a></li>
+        <li><a href="https://sites.google.com/view/nikhilkhanal/project-page/project-mindrisers" target="_blank" rel="noopener"><b>Mindrisers</b><span>IT training website</span></a></li>
+        <li><a href="https://sites.google.com/view/nikhilkhanal/project-page/project-town-country" target="_blank" rel="noopener"><b>Town &amp; Country</b><span>Car accessories store</span></a></li>
+        <li><a href="https://sites.google.com/view/nikhilkhanal/project-page/project-gokarna" target="_blank" rel="noopener"><b>Gokarna Forest Resort</b><span>Hotel website revamp</span></a></li>
+        <li><a href="https://sites.google.com/view/nikhilkhanal/project-page/project-hotel-grand-continental" target="_blank" rel="noopener"><b>Hotel Grand Continental</b><span>Redesign concept</span></a></li>
       </ul>
     </div>
   </section>
@@ -222,73 +194,71 @@ The sentiment of the text is: <b>help</b></pre>
   <!-- Experience -->
   <section id="experience">
     <div class="wrap">
-      <div class="section-head">
-        <div>
-          <p class="eyebrow">04 · Experience</p>
-          <h2>Where I've worked</h2>
-        </div>
-        <p>Teaching, design, project management and research. The common thread is turning messy problems into something people can actually use.</p>
+      <div class="section-head reveal">
+        <p class="kicker">Experience</p>
+        <h2>Where I've been</h2>
+        <p>Teaching, design, project management and research. Different titles, but most of the work has been turning a messy problem into something people can actually use.</p>
       </div>
 
       <div class="timeline">
-        <div class="role">
+        <div class="role reveal">
           <span class="when">Aug 2026 to now</span>
           <div>
             <h3>Graduate Teaching Assistant</h3>
-            <p class="org">Bowling Green State University · CS 2010, Fundamentals of Programming (C++)</p>
-            <p>Grade C++ programs for correctness and documentation, manage submissions through GitHub Classroom and Canvas, and give students clear written feedback.</p>
+            <p class="org">Bowling Green State University</p>
+            <p>I help teach Fundamentals of Programming in C++: grading assignments, running submissions through GitHub Classroom and Canvas, and writing feedback students can act on.</p>
           </div>
         </div>
-        <div class="role">
+        <div class="role reveal">
           <span class="when">Feb to May 2026</span>
           <div>
-            <h3>Design x AI Fellow, Cohort 003</h3>
-            <p class="org">Studio School · Stanford Accelerator for Learning</p>
-            <p>The only fellow selected from Nepal. Trained in human-centered design (interviews, need finding, ethnographic research) and prototyped AI products in weekly studios led by Stanford d.school instructors.</p>
-            <p class="extra"><a href="https://www.studio-school.com/people/nikhil-khanal" target="_blank" rel="noopener">Profile and certificate ↗</a></p>
+            <h3>Design x AI Fellow</h3>
+            <p class="org">Studio School, Stanford Accelerator for Learning</p>
+            <p>The only fellow from Nepal in cohort 003. Weekly studios with Stanford d.school instructors on user research, need finding and prototyping AI products.</p>
+            <p class="extra"><a href="https://www.studio-school.com/people/nikhil-khanal" target="_blank" rel="noopener">Profile and certificate</a></p>
           </div>
         </div>
-        <div class="role">
+        <div class="role reveal">
           <span class="when">Sep 2024 to May 2026</span>
           <div>
-            <h3>UI/UX Designer, Information Architecture</h3>
+            <h3>UI/UX Designer</h3>
             <p class="org">Amoeba Labs</p>
-            <p>Led UX for client projects, ran user research and usability tests, and shipped AI-powered platforms and EdTech products with design systems in Figma. Worked directly with B2B clients on requirements, feedback and delivery.</p>
+            <p>Led UX for client projects, from research and usability testing to shipped AI platforms and EdTech products, and handled requirements and feedback directly with B2B clients.</p>
           </div>
         </div>
-        <div class="role">
+        <div class="role reveal">
           <span class="when">Dec 2024 to Aug 2025</span>
           <div>
             <h3>Math and Computer Teacher</h3>
             <p class="org">Rising Academy</p>
-            <p>Taught math and computing for grades 5 to 8 and managed a class as grade teacher.</p>
+            <p>Taught math and computing to grades 5 to 8 and looked after a class as their grade teacher.</p>
           </div>
         </div>
-        <div class="role">
+        <div class="role reveal">
           <span class="when">Jun to Sep 2024</span>
           <div>
             <h3>Project Manager Trainee</h3>
             <p class="org">Bajra Technologies</p>
-            <p>Supported agile projects through sprint planning and task tracking, wrote project charters, PRDs, WBS and RACI documents, and built Looker Studio dashboards for sprint reporting.</p>
-            <p class="extra"><a href="bajra.html">See the project documents →</a></p>
+            <p>Sprint planning and task tracking on agile projects, plus the paperwork that keeps them on course: charters, PRDs, WBS and RACI documents, and Looker Studio dashboards.</p>
+            <p class="extra"><a href="bajra.html">See the documents</a></p>
           </div>
         </div>
       </div>
 
       <div class="two-col">
-        <div>
+        <div class="reveal">
           <h3>Education</h3>
           <ul class="plain-list">
-            <li><b>M.S. Computer Science, thesis track</b><span>Bowling Green State University · Aug 2026 to now · GPA 4.0</span></li>
-            <li><b>Bachelor of Information Management</b><span>Orchid International College, Kathmandu · 2019 to 2024 · GPA 3.71 · <a href="college-projects.html">Project reports</a></span></li>
+            <li><b>M.S. in Computer Science, thesis track</b><span>Bowling Green State University, Aug 2026 to now, GPA 4.0</span></li>
+            <li><b>Bachelor of Information Management</b><span>Orchid International College, Kathmandu, 2019 to 2024, GPA 3.71. <a href="college-projects.html">Project reports</a></span></li>
           </ul>
         </div>
-        <div>
-          <h3>Leadership</h3>
+        <div class="reveal">
+          <h3>Outside the classroom</h3>
           <ul class="plain-list">
-            <li><b>Graduate Student Senator, Computer Science</b><span>BGSU Graduate Student Senate · 2026 to now</span></li>
-            <li><b>Treasurer, Nepali Student Association</b><span>BGSU · 2026 to now</span></li>
-            <li><b>Founder and Treasurer, Club Orchid</b><span>Orchid International College · Blood drives with the Nepal Red Cross, events for 300 to 400 people</span></li>
+            <li><b>Graduate Student Senator for Computer Science</b><span>BGSU Graduate Student Senate, 2026 to now</span></li>
+            <li><b>Treasurer, Nepali Student Association</b><span>BGSU, 2026 to now</span></li>
+            <li><b>Founder of Club Orchid</b><span>Orchid International College. Blood drives with the Nepal Red Cross and events for 300 to 400 people.</span></li>
           </ul>
         </div>
       </div>
@@ -296,39 +266,38 @@ The sentiment of the text is: <b>help</b></pre>
   </section>
 
   <!-- About -->
-  <section id="about" class="about">
+  <section id="about" class="about" style="padding-top:20px">
     <div class="wrap">
-      <figure>
-        <img src="assets/img/nikhil-mountains.jpg" alt="Nikhil in the Himalayas" width="720" height="799" loading="lazy">
-      </figure>
-      <div>
-        <p class="eyebrow">05 · About</p>
-        <h2 style="margin-bottom:24px">A bit more about me</h2>
-        <p>I grew up in Nepal and studied information management in Kathmandu, which taught me to see technology as part of a business and a team, not just code. Designing for clients showed me how much trust matters in a product, and that question followed me into security research.</p>
-        <p>Today I spend my days in Bowling Green reading papers, grading C++ and running experiments. Outside of that I represent CS grad students in the Senate, and help run the Nepali Student Association.</p>
-
-        <dl class="skills">
-          <div><dt>AI and security</dt><dd>Deep learning for cryptanalysis, data-leakage audits, LLM-based detection, model evaluation</dd></div>
-          <div><dt>Research</dt><dd>Research design, surveys and interviews, statistical analysis, LaTeX</dd></div>
-          <div><dt>Product</dt><dd>Agile and Scrum, PRDs, project charters, stakeholder communication, Jira</dd></div>
-          <div><dt>Design</dt><dd>Figma, user research, usability testing, information architecture, prototyping</dd></div>
-          <div><dt>Code</dt><dd>Python, C++, Java, JavaScript, TypeScript, React, PHP, MySQL, Git</dd></div>
-        </dl>
+      <div class="reveal">
+        <p class="kicker">About</p>
+        <h2>A little more about me</h2>
+        <p>I grew up in Nepal and studied information management in Kathmandu, which taught me to see technology as part of a team and a business, not just code. Designing for clients showed me how much people's trust in a product matters, and that question followed me into security research.</p>
+        <p>These days I'm in Bowling Green reading papers, grading C++ and running experiments. Outside of that I represent CS grad students in the Senate and help run the Nepali Student Association.</p>
       </div>
+      <dl class="skills reveal">
+        <div><dt>AI and security</dt><dd>Deep learning for cryptanalysis, data-leakage audits, LLM-based detection, model evaluation</dd></div>
+        <div><dt>Research</dt><dd>Study design, surveys and interviews, statistical analysis, LaTeX</dd></div>
+        <div><dt>Product</dt><dd>Agile and Scrum, PRDs, project charters, stakeholder communication, Jira</dd></div>
+        <div><dt>Design</dt><dd>Figma, user research, usability testing, information architecture, prototyping</dd></div>
+        <div><dt>Code</dt><dd>Python, C++, Java, JavaScript, TypeScript, React, PHP, MySQL, Git</dd></div>
+      </dl>
     </div>
   </section>
 
   <!-- Contact -->
-  <section id="contact" class="contact">
-    <div class="wrap">
-      <p class="eyebrow">06 · Contact</p>
-      <h2>Working on AI, security or a product that needs both? Let's talk.</h2>
-      <p class="lead">I'm looking for summer 2027 internships in cyber risk, security and AI, and technical product roles.</p>
-      <div class="contact-grid">
-        <div><small>Email</small><a href="mailto:khanaln@bgsu.edu">khanaln@bgsu.edu</a></div>
-        <div><small>Phone</small><a href="tel:+14193780838">+1 419 378 0838</a></div>
-        <div><small>LinkedIn</small><a href="https://www.linkedin.com/in/iamnikhilkhanal7/" target="_blank" rel="noopener">iamnikhilkhanal7</a></div>
-        <div><small>GitHub</small><a href="https://github.com/iamnikhil7" target="_blank" rel="noopener">iamnikhil7</a></div>
+  <section id="contact" class="contact" style="padding-top:40px">
+    <div class="wrap reveal">
+      <p class="kicker">Contact</p>
+      <h2>Let's talk.</h2>
+      <p class="intro">I'm looking for summer 2027 internships in security, AI and technical product roles. I'm also always happy to chat about research.</p>
+      <div class="actions">
+        <a class="btn primary" href="mailto:khanaln@bgsu.edu">Email me <span class="arrow">→</span></a>
+        <a class="btn ghost" href="https://www.linkedin.com/in/iamnikhilkhanal7/" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+      <div class="contact-line">
+        <a href="mailto:khanaln@bgsu.edu">khanaln@bgsu.edu</a>
+        <a href="tel:+14193780838">+1 419 378 0838</a>
+        <a href="https://github.com/iamnikhil7" target="_blank" rel="noopener">GitHub</a>
       </div>
     </div>
   </section>
