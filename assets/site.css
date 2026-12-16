@@ -220,7 +220,8 @@ section { padding: 88px 0; border-top: 1px solid var(--line); }
 .text-shot pre b { color: #e9a27f; font-weight: 500; }
 .design-band li a { text-decoration: none; display: block; }
 .design-band li a:hover { color: #e9a27f; }
-.portrait img { border: 1px solid var(--line); background: #fff; }
+.portrait { max-width: 400px; justify-self: end; width: 100%; }
 .skills dd { margin: 0; }
-@media (max-width: 900px) { .portrait { max-width: 260px; } }
+@media (max-width: 900px) { .portrait { max-width: 220px; } }
 .header-link { font-size: 15px; text-decoration: none; color: var(--ink-soft); }
+@media (max-width: 900px) { .portrait { justify-self: start; } }
