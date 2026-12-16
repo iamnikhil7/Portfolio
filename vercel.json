@@ -1,0 +1,8 @@
+{
+  "cleanUrls": false,
+  "redirects": [
+    { "source": "/Nikhil Khanal CV .pdf", "destination": "/assets/Nikhil-Khanal-CV.pdf", "permanent": true },
+    { "source": "/Nikhil-Khanal-CV.pdf", "destination": "/assets/Nikhil-Khanal-CV.pdf", "permanent": true },
+    { "source": "/Nikhil%20Khanal%20CV%20.pdf", "destination": "/assets/Nikhil-Khanal-CV.pdf", "permanent": true }
+  ]
+}
