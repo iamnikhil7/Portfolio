@@ -1,489 +1,82 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Bajra Project Resources - Nikhil Khanal</title>
-
-  <link href="https://fonts.googleapis.com/css?family=Poppins:300,400,500,600,700" rel="stylesheet">
-
-  <style>
-    :root {
-      --accent: #ffbd39;
-      --accent-soft: #ffda85;
-      --ink-0: #ffffff;
-      --ink-1: rgba(255, 255, 255, 0.88);
-      --ink-2: rgba(255, 255, 255, 0.62);
-      --ink-3: rgba(255, 255, 255, 0.38);
-      --surface-0: #0b0d10;
-      --surface-1: rgba(255, 255, 255, 0.04);
-      --surface-2: rgba(255, 255, 255, 0.07);
-      --line: rgba(255, 255, 255, 0.08);
-      --ease: cubic-bezier(0.25, 0.46, 0.45, 0.94);
-    }
-
-    * { box-sizing: border-box; }
-
-    html { scroll-behavior: smooth; }
-
-    body {
-      font-family: 'Poppins', 'Segoe UI', Tahoma, sans-serif;
-      margin: 0;
-      min-height: 100vh;
-      color: var(--ink-1);
-      background:
-        radial-gradient(1100px 520px at 12% -10%, rgba(255,189,57,0.10), transparent 60%),
-        radial-gradient(900px 480px at 90% 110%, rgba(0,180,255,0.07), transparent 60%),
-        linear-gradient(180deg, #0b0d10 0%, #0a0c0f 100%);
-      -webkit-font-smoothing: antialiased;
-      -moz-osx-font-smoothing: grayscale;
-      display: flex;
-      flex-direction: column;
-    }
-
-    ::selection { background: rgba(255,189,57,0.35); color: #fff; }
-
-    /* Navbar */
-    .nav-bar {
-      position: sticky;
-      top: 0;
-      z-index: 50;
-      padding: 16px 28px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      background: rgba(11, 13, 16, 0.78);
-      backdrop-filter: saturate(160%) blur(14px);
-      -webkit-backdrop-filter: saturate(160%) blur(14px);
-      border-bottom: 1px solid var(--line);
-    }
-
-    .brand {
-      color: #fff;
-      text-decoration: none;
-      font-weight: 700;
-      letter-spacing: 1.2px;
-      font-size: 17px;
-    }
-
-    .brand:hover { letter-spacing: 1.6px; }
-
-    .back-nav {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      color: var(--ink-2);
-      text-decoration: none;
-      font-size: 13px;
-      letter-spacing: 1px;
-      text-transform: uppercase;
-      transition: color 0.3s ease, transform 0.3s ease;
-    }
-
-    .back-nav:hover { color: var(--accent); transform: translateX(-3px); }
-
-    .back-nav svg { width: 14px; height: 14px; stroke: currentColor; stroke-width: 2.5; fill: none; }
-
-    /* Hero */
-    .page-hero {
-      text-align: center;
-      padding: 80px 20px 30px;
-    }
-
-    .eyebrow {
-      display: inline-block;
-      padding: 6px 14px;
-      border-radius: 999px;
-      font-size: 11px;
-      font-weight: 600;
-      letter-spacing: 2.5px;
-      text-transform: uppercase;
-      background: rgba(255, 189, 57, 0.10);
-      color: var(--accent);
-      border: 1px solid rgba(255, 189, 57, 0.25);
-      margin-bottom: 1.2rem;
-    }
-
-    h1 {
-      font-size: clamp(2rem, 4.2vw, 3rem);
-      font-weight: 700;
-      margin: 0 0 0.9rem;
-      letter-spacing: 0.3px;
-      color: var(--ink-0);
-    }
-
-    h1 span {
-      background: linear-gradient(90deg, var(--accent-soft), var(--accent));
-      -webkit-background-clip: text;
-      background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-
-    .subtitle {
-      color: var(--ink-2);
-      max-width: 620px;
-      margin: 0 auto;
-      font-size: 1rem;
-      line-height: 1.7;
-    }
-
-    /* Content grid */
-    .content {
-      flex: 1;
-      padding: 40px 20px 100px;
-      max-width: 1120px;
-      width: 100%;
-      margin: 0 auto;
-    }
-
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 22px;
-    }
-
-    .resource-card {
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      padding: 26px 24px;
-      background: var(--surface-1);
-      border: 1px solid var(--line);
-      border-radius: 16px;
-      text-decoration: none !important;
-      color: inherit;
-      transition: transform 0.4s var(--ease),
-                  box-shadow 0.4s var(--ease),
-                  border-color 0.4s var(--ease),
-                  background 0.4s var(--ease);
-      position: relative;
-      overflow: hidden;
-      min-height: 170px;
-    }
-
-    .resource-card::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background: radial-gradient(420px 180px at 0% 0%, rgba(255,189,57,0.10), transparent 60%);
-      opacity: 0;
-      transition: opacity 0.4s var(--ease);
-      pointer-events: none;
-    }
-
-    .resource-card:hover {
-      transform: translateY(-6px);
-      background: var(--surface-2);
-      border-color: rgba(255, 189, 57, 0.30);
-      box-shadow: 0 18px 40px rgba(0,0,0,0.35), 0 0 24px rgba(255, 189, 57, 0.10);
-    }
-
-    .resource-card:hover::before { opacity: 1; }
-
-    .resource-card .icon {
-      width: 44px;
-      height: 44px;
-      border-radius: 10px;
-      background: rgba(255, 189, 57, 0.12);
-      border: 1px solid rgba(255, 189, 57, 0.25);
-      color: var(--accent);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin-bottom: 14px;
-      position: relative;
-      z-index: 1;
-    }
-
-    .resource-card .icon svg {
-      width: 20px; height: 20px;
-      stroke: currentColor; stroke-width: 2; fill: none;
-    }
-
-    .resource-card h3 {
-      font-size: 1.05rem;
-      font-weight: 600;
-      color: var(--ink-0);
-      margin: 0 0 0.45rem;
-      letter-spacing: 0.2px;
-      position: relative;
-      z-index: 1;
-    }
-
-    .resource-card p {
-      color: var(--ink-2);
-      font-size: 0.88rem;
-      line-height: 1.55;
-      margin: 0 0 14px;
-      position: relative;
-      z-index: 1;
-    }
-
-    .resource-card .cta {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 12px;
-      font-weight: 600;
-      letter-spacing: 1px;
-      text-transform: uppercase;
-      color: var(--accent);
-      position: relative;
-      z-index: 1;
-    }
-
-    .resource-card .cta svg {
-      width: 14px; height: 14px; stroke: currentColor; stroke-width: 2.5; fill: none;
-      transition: transform 0.3s var(--ease);
-    }
-
-    .resource-card:hover .cta svg { transform: translateX(4px); }
-
-    /* Modal */
-    .modal {
-      display: none;
-      position: fixed;
-      inset: 0;
-      z-index: 999;
-      background: rgba(0,0,0,0.72);
-      backdrop-filter: blur(6px);
-      -webkit-backdrop-filter: blur(6px);
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-      animation: fade-in 0.25s var(--ease);
-    }
-
-    @keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
-
-    .modal-content {
-      position: relative;
-      width: 100%;
-      max-width: 460px;
-      padding: 28px 28px 24px;
-      background: #12151a;
-      border: 1px solid var(--line);
-      border-radius: 16px;
-      box-shadow: 0 24px 60px rgba(0,0,0,0.55);
-      animation: slide-up 0.35s var(--ease);
-    }
-
-    @keyframes slide-up {
-      from { opacity: 0; transform: translateY(18px); }
-      to   { opacity: 1; transform: translateY(0); }
-    }
-
-    .modal-content h2 {
-      margin: 0 0 18px;
-      font-size: 1.2rem;
-      color: var(--ink-0);
-      font-weight: 600;
-      letter-spacing: 0.3px;
-    }
-
-    .modal-content ul {
-      list-style: none;
-      padding: 0;
-      margin: 0;
-    }
-
-    .modal-content li {
-      border-bottom: 1px solid var(--line);
-    }
-
-    .modal-content li:last-child { border-bottom: none; }
-
-    .modal-content li a {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 12px 4px;
-      color: var(--ink-1);
-      text-decoration: none;
-      font-size: 14px;
-      transition: color 0.3s ease, padding-left 0.3s ease;
-    }
-
-    .modal-content li a::after {
-      content: '\2192';
-      color: var(--accent);
-      opacity: 0;
-      transform: translateX(-6px);
-      transition: opacity 0.3s ease, transform 0.3s ease;
-    }
-
-    .modal-content li a:hover {
-      color: var(--accent);
-      padding-left: 8px;
-    }
-
-    .modal-content li a:hover::after {
-      opacity: 1;
-      transform: translateX(0);
-    }
-
-    .close {
-      position: absolute;
-      top: 14px;
-      right: 18px;
-      width: 32px;
-      height: 32px;
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 22px;
-      line-height: 1;
-      color: var(--ink-2);
-      cursor: pointer;
-      transition: background 0.3s ease, color 0.3s ease;
-      user-select: none;
-    }
-
-    .close:hover {
-      background: rgba(255, 189, 57, 0.12);
-      color: var(--accent);
-    }
-
-    /* Footer */
-    footer.site-footer {
-      padding: 1.4rem 0;
-      border-top: 1px solid var(--line);
-      background: #0a0c0f;
-      text-align: center;
-      color: var(--ink-3);
-      font-size: 13px;
-      letter-spacing: 0.6px;
-    }
-
-    @media (max-width: 640px) {
-      .nav-bar { padding: 14px 18px; }
-      .page-hero { padding: 60px 18px 20px; }
-      .content { padding: 30px 16px 70px; }
-    }
-  </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bajra Technologies project documents · Nikhil Khanal</title>
+  <meta name="description" content="Project management documents and weekly presentations from Nikhil Khanal's traineeship at Bajra Technologies.">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400..600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/site.css">
 </head>
 <body>
 
-  <nav class="nav-bar">
-    <a href="index.html" class="brand">Nikhil Khanal</a>
-    <a href="index.html#project-section" class="back-nav">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>
-      Back to Projects
-    </a>
-  </nav>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html">Nikhil Khanal</a>
+    <a class="header-link" href="index.html">Back to portfolio</a>
+  </div>
+</header>
 
-  <section class="page-hero">
-    <span class="eyebrow">Project Management Trainee</span>
-    <h1>Bajra <span>Project Resources</span></h1>
-    <p class="subtitle">A collection of artifacts, documents, and weekly presentations from my Project Management traineeship at Bajra Technologies.</p>
-  </section>
-
-  <main class="content">
-    <div class="grid">
-
-      <a class="resource-card" href="https://drive.google.com/file/d/1xgh9YHtUOr76zgUz0vKOTUpcAT2n-dll/view?usp=sharing" target="_blank" rel="noopener">
-        <div>
-          <div class="icon">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
-          </div>
-          <h3>Bajra Portfolio</h3>
-          <p>Overview of Bajra Technologies' portfolio and the context for my engagement.</p>
-        </div>
-        <span class="cta">Open
-          <svg viewBox="0 0 24 24" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-        </span>
-      </a>
-
-      <a class="resource-card" href="https://drive.google.com/file/d/1seuMEZSKDwsbISBfz6-5mUClQFnLFkiX/view?usp=sharing" target="_blank" rel="noopener">
-        <div>
-          <div class="icon">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 12h6"/><path d="M9 16h6"/><path d="M9 8h4"/><rect x="5" y="3" width="14" height="18" rx="2"/></svg>
-          </div>
-          <h3>Project Charter Document</h3>
-          <p>Formal charter outlining project scope, stakeholders, deliverables, and success criteria.</p>
-        </div>
-        <span class="cta">Open
-          <svg viewBox="0 0 24 24" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-        </span>
-      </a>
-
-      <a class="resource-card" href="https://drive.google.com/file/d/1eiHwXIVoe7zMXLNql1JXEDrI2ChNeDcW/view?usp=sharing" target="_blank" rel="noopener">
-        <div>
-          <div class="icon">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
-          </div>
-          <h3>Bizos Solutions</h3>
-          <p>Documentation for the Bizos in-house product, its modules, and delivery milestones.</p>
-        </div>
-        <span class="cta">Open
-          <svg viewBox="0 0 24 24" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-        </span>
-      </a>
-
-      <a class="resource-card" href="https://drive.google.com/file/d/1sld0KH0B9H1nE1ZOIflgablrVqXjPolT/view?usp=sharing" target="_blank" rel="noopener">
-        <div>
-          <div class="icon">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 7h-3V5a2 2 0 0 0-2-2H9a2 2 0 0 0-2 2v2H4a1 1 0 0 0-1 1v11a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V8a1 1 0 0 0-1-1zM9 5h6v2H9z"/></svg>
-          </div>
-          <h3>Traineeship Documents</h3>
-          <p>Supporting documents from the Project Management traineeship: policies, briefs, and references.</p>
-        </div>
-        <span class="cta">Open
-          <svg viewBox="0 0 24 24" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-        </span>
-      </a>
-
-      <a class="resource-card" href="#" onclick="openModal(); return false;">
-        <div>
-          <div class="icon">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
-          </div>
-          <h3>Presentation Slides</h3>
-          <p>Weekly progress presentations delivered during the traineeship &mdash; four parts.</p>
-        </div>
-        <span class="cta">View Slides
-          <svg viewBox="0 0 24 24" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-        </span>
-      </a>
-
-    </div>
-  </main>
-
-  <!-- Modal -->
-  <div id="modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
-    <div class="modal-content">
-      <span class="close" onclick="closeModal()" role="button" aria-label="Close">&times;</span>
-      <h2 id="modal-title">Presentation Slides</h2>
-      <ul>
-        <li><a href="https://drive.google.com/file/d/1Gb9GekIUhqoMwmZQqnU6Ie3DyLqe6Jb_/view?usp=sharing" target="_blank" rel="noopener">Week 1 Presentation</a></li>
-        <li><a href="https://drive.google.com/file/d/157ITqT2XO4uPEOYcUn1zWkaeCjCe75xT/view?usp=sharing" target="_blank" rel="noopener">Week 2 Presentation</a></li>
-        <li><a href="https://drive.google.com/file/d/1r3lsovi4AYB8Tg4ybQVNr1jE9YaKlZHN/view?usp=sharing" target="_blank" rel="noopener">Week 3 Presentation</a></li>
-        <li><a href="https://drive.google.com/file/d/18_63mHRUG5xxZQzxXuPGgBXBewVjqDRt/view?usp=sharing" target="_blank" rel="noopener">Week 4 Presentation</a></li>
-      </ul>
-    </div>
+<main class="wrap">
+  <div class="doc-hero">
+    <a class="back" href="index.html#experience">&larr; Portfolio</a>
+    <p class="eyebrow">Project Manager Trainee · Jun to Sep 2024</p>
+    <h1>Bajra Technologies project documents</h1>
+    <p class="lead">Documents and weekly presentations from my project management traineeship at Bajra Technologies, where I supported agile delivery on BizOS and Healthsuite.</p>
   </div>
 
-  <footer class="site-footer">
-    &copy; 2025 Nikhil Khanal &nbsp;&mdash;&nbsp; All Rights Reserved.
-  </footer>
+  <div class="docs">
+    <a class="doc" href="https://drive.google.com/file/d/1xgh9YHtUOr76zgUz0vKOTUpcAT2n-dll/view?usp=sharing" target="_blank" rel="noopener">
+      <b>Bajra portfolio overview</b>
+      <span>Who Bajra Technologies is, what they build, and the context for my traineeship.</span>
+      <small>Document ↗</small>
+    </a>
+    <a class="doc" href="https://drive.google.com/file/d/1seuMEZSKDwsbISBfz6-5mUClQFnLFkiX/view?usp=sharing" target="_blank" rel="noopener">
+      <b>Project charter</b>
+      <span>Scope, stakeholders, deliverables and success criteria for the project.</span>
+      <small>Document ↗</small>
+    </a>
+    <a class="doc" href="https://drive.google.com/file/d/1eiHwXIVoe7zMXLNql1JXEDrI2ChNeDcW/view?usp=sharing" target="_blank" rel="noopener">
+      <b>BizOS solution documents</b>
+      <span>The in-house BizOS product: its modules and delivery milestones.</span>
+      <small>Document ↗</small>
+    </a>
+    <a class="doc" href="https://drive.google.com/file/d/1sld0KH0B9H1nE1ZOIflgablrVqXjPolT/view?usp=sharing" target="_blank" rel="noopener">
+      <b>Traineeship documents</b>
+      <span>Supporting documents from the traineeship: briefs, policies and references.</span>
+      <small>Document ↗</small>
+    </a>
+    <a class="doc" href="https://drive.google.com/file/d/1Gb9GekIUhqoMwmZQqnU6Ie3DyLqe6Jb_/view?usp=sharing" target="_blank" rel="noopener">
+      <b>Week 1 presentation</b>
+      <span>Progress presentation from week 1 of the traineeship.</span>
+      <small>Slides ↗</small>
+    </a>
+    <a class="doc" href="https://drive.google.com/file/d/157ITqT2XO4uPEOYcUn1zWkaeCjCe75xT/view?usp=sharing" target="_blank" rel="noopener">
+      <b>Week 2 presentation</b>
+      <span>Progress presentation from week 2 of the traineeship.</span>
+      <small>Slides ↗</small>
+    </a>
+    <a class="doc" href="https://drive.google.com/file/d/1r3lsovi4AYB8Tg4ybQVNr1jE9YaKlZHN/view?usp=sharing" target="_blank" rel="noopener">
+      <b>Week 3 presentation</b>
+      <span>Progress presentation from week 3 of the traineeship.</span>
+      <small>Slides ↗</small>
+    </a>
+    <a class="doc" href="https://drive.google.com/file/d/18_63mHRUG5xxZQzxXuPGgBXBewVjqDRt/view?usp=sharing" target="_blank" rel="noopener">
+      <b>Week 4 presentation</b>
+      <span>Progress presentation from week 4 of the traineeship.</span>
+      <small>Slides ↗</small>
+    </a>
+  </div>
+</main>
 
-  <script>
-    function openModal() {
-      document.getElementById("modal").style.display = "flex";
-      document.body.style.overflow = "hidden";
-    }
-    function closeModal() {
-      document.getElementById("modal").style.display = "none";
-      document.body.style.overflow = "";
-    }
-    // Close on backdrop click / Escape
-    document.getElementById("modal").addEventListener("click", function (e) {
-      if (e.target === this) closeModal();
-    });
-    document.addEventListener("keydown", function (e) {
-      if (e.key === "Escape") closeModal();
-    });
-  </script>
+<footer class="site-footer">
+  <div class="wrap">
+    <span>&copy; 2026 Nikhil Khanal</span>
+    <span>Documents open in Google Drive</span>
+  </div>
+</footer>
 </body>
 </html>
